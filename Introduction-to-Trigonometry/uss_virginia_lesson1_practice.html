@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Operation Navigation (Lesson 4.1): Independent Practice</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.45in 0.55in;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #000000;
+    background-color: #e5e7eb;
+    margin: 0;
+    padding: 16px;
+  }
+
+  .print-toolbar {
+    width: 8.5in;
+    margin: 0 auto 14px auto;
+    background-color: #004d26;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border-bottom: 4px solid #f2a900;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    background-color: #00351a;
+    border-radius: 6px;
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .mode-tab {
+    background: transparent;
+    color: #d9ebe1;
+    border: none;
+    padding: 7px 14px;
+    font-weight: bold;
+    font-size: 10.5pt;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .mode-tab.active-student {
+    background-color: #ffffff;
+    color: #00351a;
+  }
+
+  .mode-tab.active-key {
+    background-color: #c00000;
+    color: #ffffff;
+  }
+
+  .print-btn {
+    background-color: #f2a900;
+    color: #00351a;
+    border: none;
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 10pt;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .print-btn:hover {
+    background-color: #e09c00;
+  }
+
+  .key-ans {
+    display: none;
+    color: #c00000;
+    font-weight: bold;
+  }
+
+  .key-block {
+    display: none;
+  }
+
+  body.show-key .key-ans {
+    display: inline;
+  }
+
+  body.show-key .key-block {
+    display: block;
+    color: #c00000;
+    font-weight: bold;
+    margin-top: 3pt;
+  }
+
+  .page-sheet {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto 18px auto;
+    background-color: #ffffff;
+    padding: 0.45in 0.55in;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .header-banner {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 8pt 12pt;
+    border: 2pt solid #000000;
+    border-bottom: 3.5pt solid #000000;
+    margin-bottom: 8pt;
+  }
+
+  .header-banner h1 {
+    margin: 0;
+    font-size: 14pt;
+    font-weight: bold;
+  }
+
+  .header-banner p {
+    margin: 2pt 0 0 0;
+    font-size: 9.5pt;
+    color: #222222;
+  }
+
+  .student-info {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8pt;
+    font-size: 10.5pt;
+  }
+
+  .student-info td {
+    padding: 2pt 6pt 2pt 0;
+    font-weight: bold;
+  }
+
+  h2 {
+    color: #000000;
+    font-size: 11.5pt;
+    border-bottom: 1.8pt solid #000000;
+    padding-bottom: 2pt;
+    margin-top: 4pt;
+    margin-bottom: 6pt;
+  }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  }
+
+  table.contact-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10pt;
+    page-break-inside: avoid;
+  }
+
+  table.contact-grid th {
+    background-color: #e6e6e6;
+    color: #000000;
+    font-size: 9.5pt;
+    text-align: left;
+    padding: 4pt 8pt;
+    border: 1pt solid #000000;
+  }
+
+  table.contact-grid td {
+    border: 1pt solid #000000;
+    vertical-align: top;
+    padding: 5pt 8pt;
+  }
+
+  .sketch-cell {
+    width: 34%;
+    height: 116pt;
+  }
+
+  .work-cell {
+    width: 66%;
+    height: 116pt;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .answer-strip {
+    border-top: 1pt dashed #666666;
+    padding-top: 4pt;
+    font-weight: bold;
+    font-size: 9.5pt;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 10pt 0;
+    font-size: 9.5pt;
+  }
+
+  table.data-table th {
+    background-color: #e6e6e6;
+    color: #000000;
+    padding: 5pt 4pt;
+    border: 1pt solid #000000;
+    text-align: center;
+  }
+
+  table.data-table td {
+    border: 1pt solid #000000;
+    padding: 6pt 4pt;
+    text-align: center;
+    height: 28pt;
+  }
+
+  .write-box {
+    border: 1pt solid #000000;
+    height: 68pt;
+    margin: 4pt 0 10pt 0;
+    padding: 6pt;
+  }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 5pt;
+    border-top: 1pt solid #000000;
+    text-align: center;
+    font-size: 8.5pt;
+    color: #333333;
+  }
+
+  @media print {
+    body {
+      background-color: #ffffff;
+      padding: 0;
+    }
+    .print-toolbar {
+      display: none;
+    }
+    .page-sheet {
+      width: 100%;
+      min-height: 10.1in;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="print-toolbar">
+    <div class="mode-tabs" role="tablist">
+      <button type="button" id="tabStudentBtn" class="mode-tab active-student" onclick="setDocMode(false)">Student Practice</button>
+      <button type="button" id="tabKeyBtn" class="mode-tab" onclick="setDocMode(true)">Answer Key (Red Ink)</button>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 1 (FRONT): 4 INDEPENDENT COORDINATE RADAR FIXES      -->
+  <!-- ========================================================= -->
+  <section class="page-sheet">
+    <div>
+      <div class="header-banner">
+        <h1>Operation Navigation (Lesson 4.1): Independent Practice</h1>
+        <p>Unit 4: Introduction to Trigonometry &bull; Coordinate Right Triangles &amp; Unit Circle Coordinates</p>
+      </div>
+
+      <table class="student-info">
+        <tr>
+          <td style="width: 62%;">Name: <span class="key-ans">TEACHER ANSWER KEY</span></td>
+          <td style="width: 38%;">Date:</td>
+        </tr>
+      </table>
+
+      <h2>Part A: Independent Radar Contact Fixes</h2>
+      <p style="margin: 0 0 8pt 0; font-size: 9.5pt;"><strong>Directions:</strong> For each radar contact below, sketch the reference right triangle dropped perpendicularly to the East&ndash;West (<span class="math"><i>x</i></span>) axis on the left, show all algebraic and trigonometric steps on the right, and record your final answer.</p>
+
+      <!-- Problem 1 -->
+      <table class="contact-grid">
+        <tr>
+          <th colspan="2">1. Contact Alpha &nbsp;&bull;&nbsp; Given: <span class="math"><i>x</i> = &minus;9 nm</span>, <span class="math"><i>y</i> = +12 nm</span> (Quadrant II) &nbsp;&bull;&nbsp; Find: Direct slant range <span class="math"><i>r</i></span></th>
+        </tr>
+        <tr>
+          <td class="sketch-cell">
+            <span style="font-size: 8.5pt; color: #555555;">Reference Triangle Sketch:</span>
+            <div class="key-block math">QII: x = &minus;9, y = +12, hyp r = 15</div>
+          </td>
+          <td>
+            <div class="work-cell">
+              <div>
+                <div style="font-size: 8.5pt; color: #555555;">Work:</div>
+                <div class="key-block math">(&minus;9)<sup>2</sup> + 12<sup>2</sup> = r<sup>2</sup> &rArr; 81 + 144 = 225 &rArr; r = &radic;225 = 15 nm</div>
+              </div>
+              <div class="answer-strip">Final Answer: <span class="math"><i>r</i> =</span> <span class="key-ans math">15 nm</span></div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Problem 2 -->
+      <table class="contact-grid">
+        <tr>
+          <th colspan="2">2. Contact Bravo &nbsp;&bull;&nbsp; Given: <span class="math"><i>y</i> = &minus;8 nm</span>, <span class="math"><i>r</i> = 17 nm</span> (Quadrant IV) &nbsp;&bull;&nbsp; Find: Easting <span class="math"><i>x</i></span></th>
+        </tr>
+        <tr>
+          <td class="sketch-cell">
+            <span style="font-size: 8.5pt; color: #555555;">Reference Triangle Sketch:</span>
+            <div class="key-block math">QIV: y = &minus;8, hyp r = 17, x = +15</div>
+          </td>
+          <td>
+            <div class="work-cell">
+              <div>
+                <div style="font-size: 8.5pt; color: #555555;">Work:</div>
+                <div class="key-block math">x<sup>2</sup> + (&minus;8)<sup>2</sup> = 17<sup>2</sup> &rArr; x<sup>2</sup> + 64 = 289 &rArr; x<sup>2</sup> = 225 &rArr; x = +15 nm (QIV)</div>
+              </div>
+              <div class="answer-strip">Final Answer: <span class="math"><i>x</i> =</span> <span class="key-ans math">15 nm</span></div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Problem 3 -->
+      <table class="contact-grid">
+        <tr>
+          <th colspan="2">3. Contact Charlie &nbsp;&bull;&nbsp; Given: <span class="math"><i>x</i> = &minus;6 nm</span>, <span class="math"><i>y</i> = &minus;8 nm</span> (Quadrant III) &nbsp;&bull;&nbsp; Find: <span class="math">&theta;<sub>ref</sub></span> and standard angle <span class="math">&theta;</span> (nearest tenth)</th>
+        </tr>
+        <tr>
+          <td class="sketch-cell">
+            <span style="font-size: 8.5pt; color: #555555;">Reference Triangle Sketch:</span>
+            <div class="key-block math">QIII: x = &minus;6, y = &minus;8, r = 10, &theta;<sub>ref</sub> &approx; 53.1&deg;</div>
+          </td>
+          <td>
+            <div class="work-cell">
+              <div>
+                <div style="font-size: 8.5pt; color: #555555;">Work:</div>
+                <div class="key-block math">tan(&theta;<sub>ref</sub>) = 8/6 = 4/3 &rArr; &theta;<sub>ref</sub> = tan<sup>&minus;1</sup>(4/3) &approx; 53.1&deg;; &nbsp;&theta; = 180&deg; + 53.1&deg; = 233.1&deg;</div>
+              </div>
+              <div class="answer-strip">Final Answers: <span class="math">&theta;<sub>ref</sub> =</span> <span class="key-ans math">53.1&deg;</span> <span style="display:inline-block; width: 45pt;"></span> <span class="math">&theta; =</span> <span class="key-ans math">233.1&deg;</span></div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Problem 4 -->
+      <table class="contact-grid" style="margin-bottom: 0;">
+        <tr>
+          <th colspan="2">4. Contact Delta &nbsp;&bull;&nbsp; Given: <span class="math"><i>r</i> = 10 nm</span>, <span class="math">&theta; = 120&deg;</span> (Quadrant II) &nbsp;&bull;&nbsp; Find: Exact <span class="math"><i>x</i></span> and <span class="math"><i>y</i></span> coordinates</th>
+        </tr>
+        <tr>
+          <td class="sketch-cell">
+            <span style="font-size: 8.5pt; color: #555555;">Reference Triangle Sketch:</span>
+            <div class="key-block math">QII 30&deg;-60&deg;-90&deg;: &theta;<sub>ref</sub> = 60&deg;, r = 10, x = &minus;5, y = 5&radic;3</div>
+          </td>
+          <td>
+            <div class="work-cell">
+              <div>
+                <div style="font-size: 8.5pt; color: #555555;">Work:</div>
+                <div class="key-block math">&theta;<sub>ref</sub> = 60&deg; in QII: x = &minus;10 cos(60&deg;) = &minus;5 nm; &nbsp;y = 10 sin(60&deg;) = 5&radic;3 &approx; 8.66 nm</div>
+              </div>
+              <div class="answer-strip">Final Answers: <span class="math"><i>x</i> =</span> <span class="key-ans math">&minus;5 nm</span> <span style="display:inline-block; width: 45pt;"></span> <span class="math"><i>y</i> =</span> <span class="key-ans math">5&radic;3 &approx; 8.66 nm</span></div>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Lesson 4.1 Independent Practice &bull; Page 1 of 2 (Front)
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 2 (BACK): UNIT CIRCLE COORDINATES & CONCEPT CHECK    -->
+  <!-- ========================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2>Part B: Unit Circle (<span class="math"><i>r</i> = 1</span>) Coordinates Without a Calculator</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;"><strong>Directions:</strong> Determine the quadrant or axis, acute reference angle <span class="math">&theta;<sub>ref</sub></span>, and exact simplified Unit Circle coordinates <span class="math">(<i>x</i>, <i>y</i>) = (cos&theta;, sin&theta;)</span> for each angle below.</p>
+
+      <table class="data-table">
+        <tr>
+          <th style="width: 14%;">Angle (<span class="math">&theta;</span>)</th>
+          <th style="width: 20%;">Quadrant or Axis</th>
+          <th style="width: 16%;">Reference Angle (<span class="math">&theta;<sub>ref</sub></span>)</th>
+          <th style="width: 15%;"><span class="math">cos(&theta;) = <i>x</i></span></th>
+          <th style="width: 15%;"><span class="math">sin(&theta;) = <i>y</i></span></th>
+          <th style="width: 20%;">Unit Circle Point <span class="math">(<i>x</i>, <i>y</i>)</span></th>
+        </tr>
+        <tr><td><strong>135&deg;</strong></td><td><span class="key-ans">Quadrant II</span></td><td><span class="key-ans">45&deg;</span></td><td><span class="key-ans math">&minus;&radic;2/2</span></td><td><span class="key-ans math">&radic;2/2</span></td><td><span class="key-ans math">(&minus;&radic;2/2, &radic;2/2)</span></td></tr>
+        <tr><td><strong>210&deg;</strong></td><td><span class="key-ans">Quadrant III</span></td><td><span class="key-ans">30&deg;</span></td><td><span class="key-ans math">&minus;&radic;3/2</span></td><td><span class="key-ans math">&minus;1/2</span></td><td><span class="key-ans math">(&minus;&radic;3/2, &minus;1/2)</span></td></tr>
+        <tr><td><strong>315&deg;</strong></td><td><span class="key-ans">Quadrant IV</span></td><td><span class="key-ans">45&deg;</span></td><td><span class="key-ans math">&radic;2/2</span></td><td><span class="key-ans math">&minus;&radic;2/2</span></td><td><span class="key-ans math">(&radic;2/2, &minus;&radic;2/2)</span></td></tr>
+        <tr><td><strong>90&deg;</strong></td><td><span class="key-ans">Quadrantal (+y)</span></td><td><span class="key-ans">90&deg;</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans math">1</span></td><td><span class="key-ans math">(0, 1)</span></td></tr>
+        <tr><td><strong>240&deg;</strong></td><td><span class="key-ans">Quadrant III</span></td><td><span class="key-ans">60&deg;</span></td><td><span class="key-ans math">&minus;1/2</span></td><td><span class="key-ans math">&minus;&radic;3/2</span></td><td><span class="key-ans math">(&minus;1/2, &minus;&radic;3/2)</span></td></tr>
+        <tr><td><strong>&minus;60&deg;</strong></td><td><span class="key-ans">Quadrant IV</span></td><td><span class="key-ans">60&deg;</span></td><td><span class="key-ans math">1/2</span></td><td><span class="key-ans math">&minus;&radic;3/2</span></td><td><span class="key-ans math">(1/2, &minus;&radic;3/2)</span></td></tr>
+      </table>
+
+      <h2 style="margin-top: 12pt;">Part C: Concept &amp; Error Analysis</h2>
+
+      <p style="margin: 4pt 0 2pt 0; font-size: 9.8pt;"><strong>5. Scaling to the Unit Circle:</strong> A sonar contact is detected at <span class="math">(&minus;4, 4&radic;3)</span>. Find its slant range <span class="math"><i>r</i></span>, divide by <span class="math"><i>r</i></span> to find its normalized Unit Circle coordinates <span class="math">(<i>x</i>/<i>r</i>, <i>y</i>/<i>r</i>)</span>, and identify the standard sweep angle <span class="math">&theta;</span> (<span class="math">0&deg; &le; &theta; &lt; 360&deg;</span>):</p>
+      <div class="write-box" style="height: 82pt;"><span class="key-ans math">r = &radic;[(&minus;4)<sup>2</sup> + (4&radic;3)<sup>2</sup>] = &radic;(16 + 48) = 8 nm. &nbsp;Unit Circle: (&minus;4/8, 4&radic;3/8) = (&minus;1/2, &radic;3/2). &nbsp;QII (&theta;<sub>ref</sub> = 60&deg;) &rArr; &theta; = 120&deg;.</span></div>
+
+      <p style="margin: 6pt 0 2pt 0; font-size: 9.8pt;"><strong>6. Error Analysis:</strong> A student wrote that <span class="math">cos(150&deg;) = &radic;3/2</span> because the reference angle for <span class="math">150&deg;</span> is <span class="math">30&deg;</span>. Explain the student's mistake and state the correct exact value:</p>
+      <div class="write-box" style="height: 76pt;"><span class="key-ans">Mistake: 150&deg; terminates in Quadrant II, where x-coordinates (and therefore cosine values) are negative. Correct value: cos(150&deg;) = &minus;&radic;3/2.</span></div>
+
+      <p style="margin: 6pt 0 2pt 0; font-size: 9.8pt;"><strong>7. Quadrant Identification:</strong> Suppose <span class="math">sin(&theta;) &lt; 0</span> and <span class="math">cos(&theta;) &gt; 0</span>. Which quadrant does the terminal side of <span class="math">&theta;</span> lie in? Justify your reasoning using <span class="math">(<i>x</i>, <i>y</i>)</span> coordinates on the Unit Circle:</p>
+      <div class="write-box" style="height: 76pt; margin-bottom: 0;"><span class="key-ans">Quadrant IV. Because sin(&theta;) = y &lt; 0 (below the x-axis) and cos(&theta;) = x &gt; 0 (to the right of the y-axis), the terminal side lies in Quadrant IV.</span></div>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Lesson 4.1 Independent Practice &bull; Page 2 of 2 (Back)
+    </div>
+  </section>
+
+  <script>
+    function setDocMode(showKey) {
+      document.body.classList.toggle("show-key", showKey);
+      document.getElementById("tabStudentBtn").classList.toggle("active-student", !showKey);
+      document.getElementById("tabKeyBtn").classList.toggle("active-key", showKey);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation Navigation (Lesson 4.2): USS Virginia Radian &amp; Arc Length Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    /* Chariho Regional High School Brand Tokens */
+    :root {
+      --chariho-green: #004d26;
+      --chariho-green-dark: #00351a;
+      --chariho-green-light: #e8f3ed;
+      --chariho-gold: #f2a900;
+      --chariho-gold-soft: #fff6df;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    input[type="range"] {
+      accent-color: #004d26;
+    }
+
+    .tab-btn.active {
+      background-color: #ffffff;
+      color: #004d26;
+      border-bottom: 3px solid #f2a900;
+    }
+
+    .pill-btn.active-pill {
+      background-color: #004d26;
+      color: #ffffff;
+      border-color: #004d26;
+    }
+
+    .mission-pill.active-mission {
+      background-color: #004d26;
+      color: #ffffff;
+      border-color: #004d26;
+    }
+
+    .mission-pill.solved-mission {
+      border-color: #16a34a;
+    }
+
+    /* Textbook Math Typography Styling */
+    .textbook-step {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding: 0.5rem 0.65rem;
+      background-color: #fafcfb;
+      border-left: 2px solid #b7d6c5;
+      border-radius: 0.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .textbook-step {
+        grid-template-columns: minmax(190px, 235px) 1fr;
+        align-items: center;
+        gap: 0.75rem;
+      }
+    }
+
+    .textbook-reason {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #364940;
+    }
+
+    .textbook-eq {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.02rem;
+      color: #111827;
+      overflow-x: auto;
+    }
+
+    .tb-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.18em;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+
+    .tb-frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 0.2em 1px;
+    }
+
+    .tb-frac > span:last-child {
+      padding: 1px 0.2em 0;
+    }
+
+    .tb-sqrt-rad {
+      border-top: 1px solid currentColor;
+      padding-left: 1px;
+    }
+
+    /* Color-coded strikethrough classes for common factors */
+    .strike-red {
+      text-decoration: line-through;
+      text-decoration-color: #dc2626;
+      text-decoration-thickness: 2px;
+      color: #991b1b;
+    }
+
+    .strike-blue {
+      text-decoration: line-through;
+      text-decoration-color: #2563eb;
+      text-decoration-thickness: 2px;
+      color: #1e40af;
+    }
+  </style>
+</head>
+<body class="bg-[#f4f6f5] text-[#1b2420] antialiased p-3 sm:p-5">
+
+  <!-- Main Application Card Container -->
+  <div class="max-w-4xl mx-auto bg-white rounded-xl border border-[#d4ddd8] shadow-lg overflow-hidden">
+
+    <!-- Header Banner: Chariho Forest Green with Athletic Gold Border -->
+    <header class="bg-[#004d26] text-white px-5 py-4 sm:px-6 sm:py-5 border-b-4 border-[#f2a900] flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Operation Navigation (Lesson 4.2): Radian &amp; Arc Length Lab</h1>
+        <p class="text-xs sm:text-sm text-[#d9ebe1] mt-0.5">
+          Unit 4: Introduction to Trigonometry &bull; Wrapping the Radius (&theta; = s / r), Special Partitions &amp; Rotational Motion
+        </p>
+      </div>
+      <button
+        type="button"
+        id="copySimLinkBtn"
+        class="px-3.5 py-2 rounded-lg bg-[#f2a900] hover:bg-[#e09c00] text-[#00351a] font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm shrink-0"
+      >
+        Copy Link
+      </button>
+    </header>
+
+    <!-- Navigation Tabs (Whiteboard-Sized High-Contrast Tabs) -->
+    <nav class="flex bg-[#00351a] border-b-2 border-[#d4ddd8]" role="tablist" aria-label="Day 2 Simulation Stages">
+      <button
+        type="button"
+        class="tab-btn active flex-1 py-3.5 px-3 sm:px-5 text-sm sm:text-base font-bold text-[#cbe0d4] hover:text-white hover:bg-white/5 transition-colors border-b-4 border-transparent cursor-pointer"
+        data-tab="1"
+        role="tab"
+        aria-selected="true"
+      >
+        1. Wrap the Radius (s = r&theta;)
+      </button>
+      <button
+        type="button"
+        class="tab-btn flex-1 py-3.5 px-3 sm:px-5 text-sm sm:text-base font-bold text-[#cbe0d4] hover:text-white hover:bg-white/5 transition-colors border-b-4 border-transparent cursor-pointer"
+        data-tab="2"
+        role="tab"
+        aria-selected="false"
+      >
+        2. Special Partitions &amp; Unit Circle
+      </button>
+      <button
+        type="button"
+        class="tab-btn flex-1 py-3.5 px-3 sm:px-5 text-sm sm:text-base font-bold text-[#cbe0d4] hover:text-white hover:bg-white/5 transition-colors border-b-4 border-transparent cursor-pointer"
+        data-tab="3"
+        role="tab"
+        aria-selected="false"
+      >
+        3. Engineering &amp; Conversions
+      </button>
+    </nav>
+
+    <!-- Centered Square Scope Viewport -->
+    <section class="px-4 pt-5 pb-3 sm:px-6 flex flex-col items-center bg-[#fafcfb] border-b border-[#d4ddd8]">
+      <div id="canvasWrapper" class="w-full max-w-[560px] aspect-square relative">
+        <canvas
+          id="radianCanvas"
+          class="w-full h-full block rounded-xl border-2 border-[#004d26] bg-[#081c14] cursor-pointer touch-none shadow-md"
+          aria-label="Interactive USS Virginia Radian and Arc Length Scope"
+        ></canvas>
+      </div>
+      <p id="canvasCaption" class="text-xs sm:text-sm text-[#52615a] mt-2.5 text-center max-w-xl">
+        Lay down radius-length segments (1 rad each) or sweep smoothly around USS Virginia's sonar ring, then change the ring radius r to observe why &theta; = s / r is invariant.
+      </p>
+    </section>
+
+    <!-- Controls & Readouts Arranged Cleanly Below the Canvas -->
+    <main class="p-4 sm:p-6 flex flex-col gap-4">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: DIGITAL RADIUS WRAPPER (CONCRETE -> REPRESENTATIONAL)-->
+      <!-- ========================================================= -->
+      <div id="stage1Controls" class="flex flex-col gap-4">
+        <div class="bg-[#e8f3ed] border-l-4 border-[#004d26] p-4 rounded-lg">
+          <h2 class="font-bold text-[#00351a] text-sm sm:text-base mb-1">
+            Digital Radius Wrapper: Measuring Angles in Radius Lengths (&theta; = s / r)
+          </h2>
+          <p class="text-sm text-[#1b2420] leading-relaxed">
+            Just like wrapping Wikki Stix around your paper circle, each alternating gold and emerald arc segment along the perimeter has length equal to <strong>1 radius (r)</strong>. Add radius-length segments or drag the sliders to see how many radii fit in a half sweep (&pi;) and a full sweep (2&pi;).
+          </p>
+        </div>
+
+        <!-- Sliders for Radius r and Angle theta -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#f8faf9] border border-[#d4ddd8] px-4 py-2.5 rounded-lg">
+            <label for="s1RadiusSlider" class="flex justify-between text-xs sm:text-sm font-semibold text-[#00351a] mb-1.5">
+              <span>Sonar Ring Radius (r):</span>
+              <span id="s1RadiusLabel" class="tabular-nums">6.0 nm</span>
+            </label>
+            <input type="range" id="s1RadiusSlider" min="1" max="10" step="1" value="6" class="w-full cursor-pointer" />
+          </div>
+
+          <div class="bg-[#f8faf9] border border-[#d4ddd8] px-4 py-2.5 rounded-lg">
+            <label for="s1ThetaSlider" class="flex justify-between text-xs sm:text-sm font-semibold text-[#00351a] mb-1.5">
+              <span>Central Angle (&theta; in Radians):</span>
+              <span id="s1ThetaLabel" class="tabular-nums">1.00 rad</span>
+            </label>
+            <input type="range" id="s1ThetaSlider" min="0" max="6.2831853" step="0.01" value="1" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Quick Step Buttons (Matching Wikki Stix Milestones) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#00351a] mr-1">Wrap Milestones:</span>
+          <button type="button" class="wrap-preset px-3 py-1.5 rounded-lg border border-[#004d26] bg-white hover:bg-[#e8f3ed] text-[#004d26] font-semibold text-xs transition-colors cursor-pointer" data-rad="1">1 rad</button>
+          <button type="button" class="wrap-preset px-3 py-1.5 rounded-lg border border-[#004d26] bg-white hover:bg-[#e8f3ed] text-[#004d26] font-semibold text-xs transition-colors cursor-pointer" data-rad="2">2 rad</button>
+          <button type="button" class="wrap-preset px-3 py-1.5 rounded-lg border border-[#004d26] bg-white hover:bg-[#e8f3ed] text-[#004d26] font-semibold text-xs transition-colors cursor-pointer" data-rad="3">3 rad</button>
+          <button type="button" class="wrap-preset px-3 py-1.5 rounded-lg border border-[#d49200] bg-[#f2a900] hover:bg-[#e09c00] text-[#00351a] font-bold text-xs transition-colors cursor-pointer" data-rad="3.14159265">&pi; rad (Half Sweep)</button>
+          <button type="button" class="wrap-preset px-3 py-1.5 rounded-lg border border-[#004d26] bg-white hover:bg-[#e8f3ed] text-[#004d26] font-semibold text-xs transition-colors cursor-pointer" data-rad="6">6 rad</button>
+          <button type="button" class="wrap-preset px-3 py-1.5 rounded-lg border border-[#d49200] bg-[#f2a900] hover:bg-[#e09c00] text-[#00351a] font-bold text-xs transition-colors cursor-pointer" data-rad="6.2831853">2&pi; rad (Full Sweep)</button>
+        </div>
+
+        <!-- Live Telemetry Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Ring Radius (r)</div>
+            <div id="s1RCard" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">6.0 nm</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Arc Length (s = r&theta;)</div>
+            <div id="s1SCard" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">6.00 nm</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Angle (&theta; = s / r)</div>
+            <div id="s1ThetaCard" class="text-sm sm:text-base font-bold text-[#b45309] mt-0.5 tabular-nums">1.00 rad</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Equivalent Degrees</div>
+            <div id="s1DegCard" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">57.3&deg;</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: SPECIAL PARTITIONS & UNIT CIRCLE (REPRESENTATIONAL)  -->
+      <!-- ========================================================= -->
+      <div id="stage2Controls" class="hidden flex flex-col gap-4">
+        <div class="bg-[#e8f3ed] border-l-4 border-[#004d26] p-4 rounded-lg">
+          <h2 class="font-bold text-[#00351a] text-sm sm:text-base mb-1">
+            Partitioning the Sonar Scope by Fraction Sense
+          </h2>
+          <p class="text-sm text-[#1b2420] leading-relaxed">
+            Because a semicircle measures <strong>&pi; radians (180&deg;)</strong> and a full circle measures <strong>2&pi; radians (360&deg;)</strong>, select a fractional slice family below to partition the sonar scope and compare arc length on the <strong>r = 1 Unit Circle</strong> versus a <strong>r = 6 nm Patrol Ring</strong>.
+          </p>
+        </div>
+
+        <!-- Partition Family Selector -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#00351a] mr-1">Slice Family:</span>
+          <button type="button" class="part-family pill-btn active-pill px-3 py-1.5 rounded-lg border border-[#004d26] bg-white text-[#004d26] hover:bg-[#e8f3ed] font-semibold text-xs transition-colors cursor-pointer" data-denom="6">Sixths (&pi;/6 = 30&deg;)</button>
+          <button type="button" class="part-family pill-btn px-3 py-1.5 rounded-lg border border-[#004d26] bg-white text-[#004d26] hover:bg-[#e8f3ed] font-semibold text-xs transition-colors cursor-pointer" data-denom="4">Quarters (&pi;/4 = 45&deg;)</button>
+          <button type="button" class="part-family pill-btn px-3 py-1.5 rounded-lg border border-[#004d26] bg-white text-[#004d26] hover:bg-[#e8f3ed] font-semibold text-xs transition-colors cursor-pointer" data-denom="3">Thirds (&pi;/3 = 60&deg;)</button>
+          <button type="button" class="part-family pill-btn px-3 py-1.5 rounded-lg border border-[#004d26] bg-white text-[#004d26] hover:bg-[#e8f3ed] font-semibold text-xs transition-colors cursor-pointer" data-denom="2">Halves (&pi;/2 = 90&deg;)</button>
+        </div>
+
+        <!-- Slice Count Slider & Ring Toggle -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+          <div class="bg-[#f8faf9] border border-[#d4ddd8] px-4 py-2.5 rounded-lg">
+            <label for="s2SliceSlider" class="flex justify-between text-xs sm:text-sm font-semibold text-[#00351a] mb-1.5">
+              <span>Number of Slices Swept:</span>
+              <span id="s2SliceLabel" class="tabular-nums">1 slice (&pi;/6)</span>
+            </label>
+            <input type="range" id="s2SliceSlider" min="0" max="12" step="1" value="1" class="w-full cursor-pointer" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 bg-[#f8faf9] border border-[#d4ddd8] px-4 py-3 rounded-lg">
+            <span class="text-xs font-bold text-[#00351a] mr-1">Compare Ring Radius:</span>
+            <button type="button" class="ring-mode pill-btn active-pill px-3 py-1.5 rounded-lg border border-[#004d26] bg-white text-[#004d26] font-semibold text-xs cursor-pointer" data-r="1">r = 1 (Unit Circle)</button>
+            <button type="button" class="ring-mode pill-btn px-3 py-1.5 rounded-lg border border-[#004d26] bg-white text-[#004d26] font-semibold text-xs cursor-pointer" data-r="6">r = 6 nm Patrol</button>
+          </div>
+        </div>
+
+        <!-- Stage 2 Live Readouts -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Exact Radian (&theta;)</div>
+            <div id="s2RadCard" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">&pi;/6</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Degree Measure</div>
+            <div id="s2DegCard" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">30&deg;</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Arc Length (s = r&theta;)</div>
+            <div id="s2ArcCard" class="text-sm sm:text-base font-bold text-[#b45309] mt-0.5 tabular-nums">&pi;/6 &approx; 0.524</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Unit Circle (cos&theta;, sin&theta;)</div>
+            <div id="s2CoordCard" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">(&radic;3/2, 1/2)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: ENGINEERING MISSIONS & CONVERSIONS (ABSTRACT)      -->
+      <!-- ========================================================= -->
+      <div id="stage3Controls" class="hidden flex flex-col gap-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#00351a]">
+            Select Engineering &amp; Navigation Task:
+          </span>
+          <span id="s3ProgressBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#e8f3ed] text-[#004d26] border border-[#b7d6c5]">
+            0 of 5 Tasks Verified
+          </span>
+        </div>
+
+        <div id="missionPillBar" class="flex flex-wrap gap-1.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="bg-[#e8f3ed] border-l-4 border-[#004d26] p-4 rounded-lg">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+            <h2 id="s3MissionTitle" class="font-bold text-[#00351a] text-sm sm:text-base">
+              Task 1: Photonics Mast Horizon Sweep
+            </h2>
+            <span id="s3SkillTag" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-white text-[#004d26] border border-[#b7d6c5]">
+              Arc Length (s = r&theta;)
+            </span>
+          </div>
+          <p id="s3MissionPrompt" class="text-sm text-[#1b2420] leading-relaxed"></p>
+        </div>
+
+        <!-- Student Input Form -->
+        <form id="s3Form" class="bg-[#f8faf9] border border-[#d4ddd8] rounded-lg p-4 flex flex-col gap-3">
+          <div id="s3InputContainer" class="flex flex-wrap items-end gap-3"></div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-lg bg-[#004d26] hover:bg-[#00351a] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm"
+            >
+              Check My Solution
+            </button>
+          </div>
+
+          <div id="s3FeedbackBanner" class="hidden rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium"></div>
+
+          <div id="s3WorkedPanel" class="hidden rounded-lg bg-white border border-[#b7d6c5] p-4 text-xs sm:text-sm text-[#1b2420] shadow-xs">
+            <h3 class="font-bold text-[#00351a] text-xs uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#004d26]"></span>
+              Worked-Out Mathematical Solution
+            </h3>
+            <div id="s3WorkedBody" class="space-y-2 leading-relaxed"></div>
+          </div>
+        </form>
+      </div>
+
+    </main>
+
+    <!-- Attribution Footer -->
+    <footer class="bg-[#f8faf9] border-t-2 border-[#004d26]/20 px-4 py-3 text-center text-xs text-[#52615a]">
+      Created by <span class="font-semibold text-[#004d26]">Robert Mayne</span> &bull; December 2026 &bull; Pre-Calculus CRA Unit Circle Lab
+    </footer>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const canvas = document.getElementById("radianCanvas");
+      const wrapper = document.getElementById("canvasWrapper");
+      const ctx = canvas.getContext("2d");
+
+      let activeTab = 1;
+      let isDragging = false;
+
+      const s1State = { r: 6, theta: 1.0 };
+      const s2State = { denom: 6, slices: 1, ringR: 1 };
+
+      const missions = [
+        {
+          id: "periscope",
+          shortName: "1. Horizon Sweep",
+          title: "Task 1: Photonics Mast Horizon Sweep (s = rθ)",
+          skillTag: "Arc Length in Radians",
+          prompt: "USS Virginia's photonics mast is set to a horizontal field-of-view of θ = 0.28 radians. If a surface contact is at range r = 5,000 yards, calculate the visible horizon width s (in yards).",
+          visual: { mode: "sector", rLabel: "r = 5,000 yd", thetaRad: 0.28, thetaLabel: "θ = 0.28 rad", sLabel: "s = ?" },
+          fields: [{ key: "s", label: "Visible Horizon Width s (yards)", expected: 1400, tol: 2 }],
+          steps: [
+            { reason: "Arc length formula (θ in radians)", latex: "s = r\\theta", fallback: "<i>s</i> = <i>r&theta;</i>" },
+            { reason: "Substitute r = 5,000 yd and θ = 0.28 rad", latex: "s = (5000\\text{ yd})(0.28) = 1400\\text{ yd}", fallback: "<i>s</i> = (5000 yd)(0.28) = <strong>1400 yd</strong>" }
+          ]
+        },
+        {
+          id: "cavitation",
+          shortName: "2. Propeller Tip Speed",
+          title: "Task 2: Stealth Propulsion & Cavitation Speed (v = rω)",
+          skillTag: "Rotational Motion",
+          prompt: "A submarine propeller blade has radius r = 2.5 meters and rotates at an angular speed of ω = 12 radians per second. Calculate the linear blade-tip speed v (in meters per second).",
+          visual: { mode: "sector", rLabel: "r = 2.5 m", thetaRad: 1.8, thetaLabel: "ω = 12 rad/s", sLabel: "v = rω" },
+          fields: [{ key: "v", label: "Blade-Tip Speed v (m/s)", expected: 30, tol: 0.2 }],
+          steps: [
+            { reason: "Linear tangential velocity formula", latex: "v = r\\omega", fallback: "<i>v</i> = <i>r&omega;</i>" },
+            { reason: "Substitute r = 2.5 m and ω = 12 rad/s", latex: "v = (2.5\\text{ m})(12\\text{ rad/s}) = 30\\text{ m/s}", fallback: "<i>v</i> = (2.5 m)(12 rad/s) = <strong>30 m/s</strong>" }
+          ]
+        },
+        {
+          id: "deg2rad",
+          shortName: "3. Degrees → Radians",
+          title: "Task 3: Course Conversion (Degrees to Exact Radians)",
+          skillTag: "Degree–Radian Conversion",
+          prompt: "Navigation plots a turn of θ = 135°. Convert 135° into an exact radian measure in simplest π-fraction form (for example, write 3pi/4 or 3π/4).",
+          visual: { mode: "angle", rLabel: "r = 1", thetaRad: (3 * Math.PI) / 4, thetaLabel: "135° = ? rad", sLabel: "" },
+          fields: [{ key: "rad", type: "pi_fraction", label: "Exact Angle in Radians (in terms of π)", expectedNum: 3, expectedDen: 4, expectedText: "3π/4" }],
+          steps: [
+            { reason: "Multiply by conversion factor π rad / 180°", latex: "135^\\circ \\cdot \\frac{\\pi\\text{ rad}}{180^\\circ}", fallback: "135&deg; &middot; <span class=\"tb-frac\"><span>&pi; rad</span><span>180&deg;</span></span>" },
+            { reason: "Factor numerator and denominator using GCF of 45°", latex: "\\frac{3 \\cdot 45^\\circ \\cdot \\pi\\text{ rad}}{4 \\cdot 45^\\circ}", fallback: "<span class=\"tb-frac\"><span>3 &middot; 45&deg; &middot; &pi; rad</span><span>4 &middot; 45&deg;</span></span>" },
+            { reason: "Simplify common factor of 45° (shown in red)", latex: "\\frac{3 \\cdot \\color{#dc2626}{\\cancel{45^\\circ}} \\cdot \\pi\\text{ rad}}{4 \\cdot \\color{#dc2626}{\\cancel{45^\\circ}}}", fallback: "<span class=\"tb-frac\"><span>3 &middot; <span class=\"strike-red\">45&deg;</span> &middot; &pi; rad</span><span>4 &middot; <span class=\"strike-red\">45&deg;</span></span></span>" },
+            { reason: "Write simplified exact radian measure", latex: "= \\frac{3\\pi}{4}\\text{ rad}", fallback: "= <strong><span class=\"tb-frac\"><span>3&pi;</span><span>4</span></span> rad</strong>" }
+          ]
+        },
+        {
+          id: "rad2deg",
+          shortName: "4. Radians → Degrees",
+          title: "Task 4: Bearing Conversion (Radians to Degrees)",
+          skillTag: "Radian–Degree Conversion",
+          prompt: "Sonar logs a contact at a central angle of θ = 4π/3 radians. Convert this angle into degrees.",
+          visual: { mode: "angle", rLabel: "r = 1", thetaRad: (4 * Math.PI) / 3, thetaLabel: "4π/3 rad = ?°", sLabel: "" },
+          fields: [{ key: "deg", label: "Angle in Degrees (°)", expected: 240, tol: 0.5 }],
+          steps: [
+            { reason: "Multiply by conversion factor 180° / π rad", latex: "\\frac{4\\pi\\text{ rad}}{3} \\cdot \\frac{180^\\circ}{\\pi\\text{ rad}}", fallback: "<span class=\"tb-frac\"><span>4&pi; rad</span><span>3</span></span> &middot; <span class=\"tb-frac\"><span>180&deg;</span><span>&pi; rad</span></span>" },
+            { reason: "Factor 180° as 3 · 60° to reveal common factors", latex: "\\frac{4 \\cdot \\pi\\text{ rad} \\cdot 3 \\cdot 60^\\circ}{3 \\cdot \\pi\\text{ rad}}", fallback: "<span class=\"tb-frac\"><span>4 &middot; &pi; rad &middot; 3 &middot; 60&deg;</span><span>3 &middot; &pi; rad</span></span>" },
+            { reason: "Simplify common factors: π rad (blue) and 3 (red)", latex: "\\frac{4 \\cdot \\color{#2563eb}{\\cancel{\\pi\\text{ rad}}} \\cdot \\color{#dc2626}{\\cancel{3}} \\cdot 60^\\circ}{\\color{#dc2626}{\\cancel{3}} \\cdot \\color{#2563eb}{\\cancel{\\pi\\text{ rad}}}}", fallback: "<span class=\"tb-frac\"><span>4 &middot; <span class=\"strike-blue\">&pi; rad</span> &middot; <span class=\"strike-red\">3</span> &middot; 60&deg;</span><span><span class=\"strike-red\">3</span> &middot; <span class=\"strike-blue\">&pi; rad</span></span></span>" },
+            { reason: "Multiply remaining factors and simplify", latex: "4 \\cdot 60^\\circ = 240^\\circ", fallback: "4 &middot; 60&deg; = <strong>240&deg;</strong>" }
+          ]
+        },
+        {
+          id: "exitcheck",
+          shortName: "5. Patrol Exit Check",
+          title: "Task 5: Block Island Buoy Patrol Arc (Lesson 4.2 Exit Check)",
+          skillTag: "Finding θ from s and r",
+          prompt: "USS Virginia patrols a circular arc of length s = 10 nm around a buoy at a constant standoff radius of r = 4 nm. Find the central angle θ swept in radians and in degrees.",
+          visual: { mode: "sector", rLabel: "r = 4 nm", thetaRad: 2.5, thetaLabel: "θ = ?", sLabel: "s = 10 nm" },
+          fields: [
+            { key: "rad", label: "Central Angle θ (radians)", expected: 2.5, tol: 0.03 },
+            { key: "deg", label: "Central Angle θ (degrees)", expected: 143.24, tol: 0.5 }
+          ],
+          steps: [
+            { reason: "Substitute s = 10 nm and r = 4 nm into θ = s / r", latex: "\\theta = \\frac{s}{r} = \\frac{10\\text{ nm}}{4\\text{ nm}}", fallback: "<i>&theta;</i> = <span class=\"tb-frac\"><span><i>s</i></span><span><i>r</i></span></span> = <span class=\"tb-frac\"><span>10 nm</span><span>4 nm</span></span>" },
+            { reason: "Factor numerator and denominator using GCF of 2 nm", latex: "= \\frac{5 \\cdot 2\\text{ nm}}{2 \\cdot 2\\text{ nm}}", fallback: "= <span class=\"tb-frac\"><span>5 &middot; 2 nm</span><span>2 &middot; 2 nm</span></span>" },
+            { reason: "Simplify common factor of 2 nm (shown in red)", latex: "= \\frac{5 \\cdot \\color{#dc2626}{\\cancel{2\\text{ nm}}}}{2 \\cdot \\color{#dc2626}{\\cancel{2\\text{ nm}}}} = \\frac{5}{2} = 2.5\\text{ rad}", fallback: "= <span class=\"tb-frac\"><span>5 &middot; <span class=\"strike-red\">2 nm</span></span><span>2 &middot; <span class=\"strike-red\">2 nm</span></span></span> = <span class=\"tb-frac\"><span>5</span><span>2</span></span> = <strong>2.5 rad</strong>" },
+            { reason: "Convert 2.5 radians to degrees", latex: "2.5 \\cdot \\frac{180^\\circ}{\\pi} = \\frac{450^\\circ}{\\pi} \\approx 143.2^\\circ", fallback: "2.5 &middot; <span class=\"tb-frac\"><span>180&deg;</span><span>&pi;</span></span> = <span class=\"tb-frac\"><span>450&deg;</span><span>&pi;</span></span> &approx; <strong>143.2&deg;</strong>" }
+          ]
+        }
+      ];
+
+      let currentMissionIdx = 0;
+      const solvedMissions = new Set();
+
+      function resizeCanvas() {
+        const rect = wrapper.getBoundingClientRect();
+        const size = Math.max(280, Math.floor(rect.width || 560));
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        render();
+      }
+
+      function getLogicalSize() {
+        return wrapper.getBoundingClientRect().width || 560;
+      }
+
+      function drawScopeBackground(maxR, ringStep, unitLabels) {
+        const size = getLogicalSize();
+        const cx = size / 2;
+        const cy = size / 2;
+        const scale = (size * 0.42) / maxR;
+
+        ctx.clearRect(0, 0, size, size);
+
+        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, size * 0.5);
+        grad.addColorStop(0, "#0e3022");
+        grad.addColorStop(1, "#06140e");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.strokeStyle = "rgba(114, 214, 162, 0.22)";
+        ctx.fillStyle = "rgba(155, 212, 182, 0.65)";
+        ctx.font = "10.5px Inter, sans-serif";
+        ctx.lineWidth = 1;
+        for (let r = ringStep; r <= maxR + 0.001; r += ringStep) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+          ctx.stroke();
+          if (unitLabels) {
+            ctx.fillText(unitLabels(r), cx + 4, cy - r * scale + 12);
+          }
+        }
+
+        ctx.strokeStyle = "rgba(155, 212, 182, 0.55)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(16, cy);
+        ctx.lineTo(size - 16, cy);
+        ctx.moveTo(cx, 16);
+        ctx.lineTo(cx, size - 16);
+        ctx.stroke();
+
+        ctx.fillStyle = "#d9ebe1";
+        ctx.font = "bold 11.5px Inter, sans-serif";
+        ctx.fillText("0 rad (0°)", size - 68, cy - 8);
+        ctx.fillText("π/2 (90°)", cx + 7, 26);
+        ctx.fillText("π (180°)", 20, cy - 8);
+        ctx.fillText("3π/2 (270°)", cx + 7, size - 18);
+
+        return { cx, cy, scale };
+      }
+
+      function drawOriginSubmarine(cx, cy) {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#004d26";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#d9ebe1";
+        ctx.font = "bold 10.5px Inter, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("USS Virginia (0,0)", cx - 10, cy + 14);
+        ctx.textAlign = "left";
+      }
+
+      function gcd(a, b) {
+        return b === 0 ? a : gcd(b, a % b);
+      }
+
+      function formatPiFraction(num, den) {
+        if (num === 0) return "0";
+        const g = gcd(Math.abs(num), den);
+        const n = num / g;
+        const d = den / g;
+        if (d === 1) return n === 1 ? "π" : `${n}π`;
+        return n === 1 ? `π/${d}` : `${n}π/${d}`;
+      }
+
+      function getSpecialCoords(deg) {
+        const norm = ((deg % 360) + 360) % 360;
+        const map = {
+          0: "(1, 0)", 30: "(√3/2, 1/2)", 45: "(√2/2, √2/2)", 60: "(1/2, √3/2)",
+          90: "(0, 1)", 120: "(-1/2, √3/2)", 135: "(-√2/2, √2/2)", 150: "(-√3/2, 1/2)",
+          180: "(-1, 0)", 210: "(-√3/2, -1/2)", 225: "(-√2/2, -√2/2)", 240: "(-1/2, -√3/2)",
+          270: "(0, -1)", 300: "(1/2, -√3/2)", 315: "(√2/2, -√2/2)", 330: "(√3/2, -1/2)", 360: "(1, 0)"
+        };
+        return map[norm] || "";
+      }
+
+      function render() {
+        if (activeTab === 1) {
+          const { cx, cy, scale } = drawScopeBackground(10, 2, (r) => `${r} nm`);
+          const ringPx = s1State.r * scale;
+          const theta = s1State.theta;
+
+          ctx.strokeStyle = "rgba(242, 169, 0, 0.45)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringPx, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (theta > 0.005) {
+            ctx.fillStyle = "rgba(242, 169, 0, 0.14)";
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, ringPx, 0, -theta, true);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + ringPx, cy);
+          ctx.stroke();
+
+          ctx.fillStyle = "#7dd3fc";
+          ctx.font = "bold 11.5px Inter, sans-serif";
+          ctx.fillText(`r = ${s1State.r} nm`, cx + ringPx / 2 - 24, cy + 16);
+
+          const fullSticks = Math.floor(theta);
+          for (let i = 0; i <= fullSticks; i++) {
+            const startA = i;
+            const endA = Math.min(theta, i + 1);
+            if (endA <= startA + 0.002) break;
+
+            ctx.strokeStyle = i % 2 === 0 ? "#f2a900" : "#4ade80";
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, ringPx, -startA, -endA, true);
+            ctx.stroke();
+
+            const tickX = cx + ringPx * Math.cos(endA);
+            const tickY = cy - ringPx * Math.sin(endA);
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(tickX, tickY, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (Math.abs(endA - (i + 1)) < 0.01 && i + 1 <= 6) {
+              const lx = cx + (ringPx + 14) * Math.cos(endA);
+              const ly = cy - (ringPx + 14) * Math.sin(endA);
+              ctx.fillStyle = i % 2 === 0 ? "#fde047" : "#86efac";
+              ctx.font = "bold 11px Inter, sans-serif";
+              ctx.fillText(`${i + 1} rad`, lx - 14, ly + 4);
+            }
+          }
+
+          const endX = cx + ringPx * Math.cos(theta);
+          const endY = cy - ringPx * Math.sin(theta);
+          ctx.strokeStyle = "#f2a900";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(endX, endY);
+          ctx.stroke();
+
+          ctx.fillStyle = "#f2a900";
+          ctx.beginPath();
+          ctx.arc(endX, endY, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          drawOriginSubmarine(cx, cy);
+
+          const arcLen = s1State.r * theta;
+          const degVal = (theta * 180) / Math.PI;
+          document.getElementById("s1RadiusLabel").textContent = `${s1State.r}.0 nm`;
+          document.getElementById("s1ThetaLabel").textContent = `${theta.toFixed(2)} rad`;
+          document.getElementById("s1RCard").textContent = `${s1State.r}.0 nm`;
+          document.getElementById("s1SCard").textContent = `${arcLen.toFixed(2)} nm`;
+          document.getElementById("s1ThetaCard").textContent = `${theta.toFixed(2)} rad`;
+          document.getElementById("s1DegCard").textContent = `${degVal.toFixed(1)}°`;
+
+        } else if (activeTab === 2) {
+          const maxR = s2State.ringR === 1 ? 1.25 : 7.0;
+          const ringStep = s2State.ringR === 1 ? 0.5 : 2;
+          const { cx, cy, scale } = drawScopeBackground(maxR, ringStep, (r) =>
+            s2State.ringR === 1 ? r.toFixed(1) : `${r} nm`
+          );
+
+          const activePx = s2State.ringR * scale;
+          const totalSlices = s2State.denom * 2;
+          const stepRad = Math.PI / s2State.denom;
+          const theta = s2State.slices * stepRad;
+
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+          ctx.lineWidth = 1;
+          for (let k = 0; k < totalSlices; k++) {
+            const a = k * stepRad;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + activePx * Math.cos(a), cy - activePx * Math.sin(a));
+            ctx.stroke();
+          }
+
+          ctx.strokeStyle = "rgba(242, 169, 0, 0.65)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, activePx, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (s2State.slices > 0) {
+            ctx.fillStyle = "rgba(242, 169, 0, 0.18)";
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, activePx, 0, -theta, true);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = "#f2a900";
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, activePx, 0, -theta, true);
+            ctx.stroke();
+          }
+
+          const endX = cx + activePx * Math.cos(theta);
+          const endY = cy - activePx * Math.sin(theta);
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(endX, endY);
+          ctx.stroke();
+
+          ctx.fillStyle = "#f2a900";
+          ctx.beginPath();
+          ctx.arc(endX, endY, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          drawOriginSubmarine(cx, cy);
+
+          const exactRadStr = formatPiFraction(s2State.slices, s2State.denom);
+          const degVal = Math.round((s2State.slices * 180) / s2State.denom);
+          const arcExact = formatPiFraction(s2State.slices * s2State.ringR, s2State.denom);
+          const arcDec = (s2State.ringR * theta).toFixed(3);
+
+          document.getElementById("s2SliceLabel").textContent = `${s2State.slices} slice${s2State.slices === 1 ? "" : "s"} (${exactRadStr})`;
+          document.getElementById("s2RadCard").textContent = exactRadStr;
+          document.getElementById("s2DegCard").textContent = `${degVal}°`;
+          document.getElementById("s2ArcCard").textContent = s2State.slices === 0 ? "0" : `${arcExact} ≈ ${arcDec}`;
+          document.getElementById("s2CoordCard").textContent = getSpecialCoords(degVal);
+
+        } else if (activeTab === 3) {
+          const { cx, cy, scale } = drawScopeBackground(1.25, 0.5, null);
+          const m = missions[currentMissionIdx];
+          const ringPx = 0.95 * scale;
+          const theta = m.visual.thetaRad;
+
+          ctx.strokeStyle = "rgba(242, 169, 0, 0.55)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringPx, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(242, 169, 0, 0.16)";
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, ringPx, 0, -theta, true);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = "#f2a900";
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringPx, 0, -theta, true);
+          ctx.stroke();
+
+          const endX = cx + ringPx * Math.cos(theta);
+          const endY = cy - ringPx * Math.sin(theta);
+          ctx.strokeStyle = "#4ade80";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(endX, endY);
+          ctx.stroke();
+
+          ctx.font = "bold 12px Inter, sans-serif";
+          ctx.fillStyle = "#7dd3fc";
+          ctx.fillText(m.visual.rLabel, cx + ringPx * 0.35, cy + 16);
+
+          ctx.fillStyle = "#fde047";
+          ctx.fillText(m.visual.thetaLabel, cx + 38 * Math.cos(theta / 2), cy - 38 * Math.sin(theta / 2));
+
+          if (m.visual.sLabel) {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(m.visual.sLabel, cx + (ringPx + 14) * Math.cos(theta / 2), cy - (ringPx + 14) * Math.sin(theta / 2));
+          }
+
+          drawOriginSubmarine(cx, cy);
+        }
+      }
+
+      const s1RadiusSlider = document.getElementById("s1RadiusSlider");
+      const s1ThetaSlider = document.getElementById("s1ThetaSlider");
+
+      s1RadiusSlider.addEventListener("input", () => {
+        s1State.r = Number(s1RadiusSlider.value);
+        render();
+      });
+
+      s1ThetaSlider.addEventListener("input", () => {
+        s1State.theta = Number(s1ThetaSlider.value);
+        render();
+      });
+
+      document.querySelectorAll(".wrap-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = Number(btn.dataset.rad);
+          s1State.theta = val;
+          s1ThetaSlider.value = val.toFixed(2);
+          render();
+        });
+      });
+
+      const s2SliceSlider = document.getElementById("s2SliceSlider");
+
+      document.querySelectorAll(".part-family").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".part-family").forEach(b => b.classList.remove("active-pill"));
+          btn.classList.add("active-pill");
+          s2State.denom = Number(btn.dataset.denom);
+          const maxSlices = s2State.denom * 2;
+          s2SliceSlider.max = maxSlices;
+          if (s2State.slices > maxSlices) s2State.slices = maxSlices;
+          s2SliceSlider.value = s2State.slices;
+          render();
+        });
+      });
+
+      s2SliceSlider.addEventListener("input", () => {
+        s2State.slices = Number(s2SliceSlider.value);
+        render();
+      });
+
+      document.querySelectorAll(".ring-mode").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ring-mode").forEach(b => b.classList.remove("active-pill"));
+          btn.classList.add("active-pill");
+          s2State.ringR = Number(btn.dataset.r);
+          render();
+        });
+      });
+
+      function renderMissionPills() {
+        const bar = document.getElementById("missionPillBar");
+        bar.innerHTML = "";
+        missions.forEach((m, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSelected = idx === currentMissionIdx;
+          const isSolved = solvedMissions.has(m.id);
+          btn.className = `mission-pill px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+            isSelected
+              ? "active-mission"
+              : "bg-white border-[#d4ddd8] text-[#1b2420] hover:bg-[#e8f3ed]"
+          } ${isSolved ? "solved-mission" : ""}`;
+          btn.textContent = isSolved ? `✓ ${m.shortName}` : m.shortName;
+          btn.addEventListener("click", () => selectMission(idx));
+          bar.appendChild(btn);
+        });
+        document.getElementById("s3ProgressBadge").textContent = `${solvedMissions.size} of ${missions.length} Tasks Verified`;
+      }
+
+      function selectMission(idx) {
+        currentMissionIdx = idx;
+        const m = missions[idx];
+        const isSolved = solvedMissions.has(m.id);
+
+        document.getElementById("s3MissionTitle").textContent = m.title;
+        document.getElementById("s3SkillTag").textContent = m.skillTag;
+        document.getElementById("s3MissionPrompt").textContent = m.prompt;
+
+        const container = document.getElementById("s3InputContainer");
+        container.innerHTML = "";
+        m.fields.forEach(f => {
+          const wrap = document.createElement("div");
+          wrap.className = "flex-1 min-w-[180px]";
+
+          const lbl = document.createElement("label");
+          lbl.className = "block text-xs font-bold text-[#00351a] mb-1";
+          lbl.textContent = f.label;
+          wrap.appendChild(lbl);
+
+          const inp = document.createElement("input");
+          if (f.type === "pi_fraction") {
+            inp.type = "text";
+            inp.autocomplete = "off";
+            if (isSolved) inp.value = f.expectedText;
+          } else {
+            inp.type = "number";
+            inp.step = "any";
+            if (isSolved) inp.value = f.expected;
+          }
+          inp.required = true;
+          inp.id = `s3_field_${f.key}`;
+          inp.className = "w-full px-3 py-2 rounded-lg border border-[#b7c7bf] bg-white text-sm font-semibold text-[#1b2420] focus:outline-none focus:border-[#004d26]";
+          wrap.appendChild(inp);
+
+          container.appendChild(wrap);
+        });
+
+        const feedback = document.getElementById("s3FeedbackBanner");
+        const workedPanel = document.getElementById("s3WorkedPanel");
+        const workedBody = document.getElementById("s3WorkedBody");
+
+        if (isSolved) {
+          feedback.className = "rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium bg-[#e8f3ed] text-[#004d26] border border-[#86efac]";
+          feedback.textContent = "Correct — solution verified. Review the worked-out derivation below or select another task.";
+          workedBody.innerHTML = "";
+          m.steps.forEach(step => {
+            const row = document.createElement("div");
+            row.className = "textbook-step";
+
+            const reasonEl = document.createElement("div");
+            reasonEl.className = "textbook-reason";
+            reasonEl.textContent = step.reason;
+
+            const eqEl = document.createElement("div");
+            eqEl.className = "textbook-eq";
+            if (window.katex && typeof window.katex.render === "function") {
+              try {
+                window.katex.render(step.latex, eqEl, { throwOnError: false, displayMode: false });
+              } catch (err) {
+                eqEl.innerHTML = step.fallback;
+              }
+            } else {
+              eqEl.innerHTML = step.fallback;
+            }
+
+            row.appendChild(reasonEl);
+            row.appendChild(eqEl);
+            workedBody.appendChild(row);
+          });
+          workedPanel.classList.remove("hidden");
+        } else {
+          feedback.classList.add("hidden");
+          workedPanel.classList.add("hidden");
+          workedBody.innerHTML = "";
+        }
+
+        renderMissionPills();
+        render();
+      }
+
+      function isValidExactPiFraction(rawStr, expNum, expDen) {
+        if (!rawStr) return false;
+        const cleaned = rawStr
+          .toLowerCase()
+          .replace(/π/g, "pi")
+          .replace(/[\s()*]/g, "");
+
+        const match = cleaned.match(/^([+-]?\d*)pi(?:\/(\d+))?$/);
+        if (!match) return false;
+
+        const numStr = match[1];
+        const num = numStr === "" || numStr === "+" ? 1 : (numStr === "-" ? -1 : parseInt(numStr, 10));
+        const den = match[2] ? parseInt(match[2], 10) : 1;
+        if (den === 0 || Number.isNaN(num) || Number.isNaN(den)) return false;
+
+        return num === expNum && den === expDen;
+      }
+
+      document.getElementById("s3Form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const m = missions[currentMissionIdx];
+        let allCorrect = true;
+        m.fields.forEach(f => {
+          const raw = document.getElementById(`s3_field_${f.key}`).value;
+          if (f.type === "pi_fraction") {
+            if (!isValidExactPiFraction(raw, f.expectedNum, f.expectedDen)) {
+              allCorrect = false;
+            }
+          } else {
+            const val = parseFloat(raw);
+            if (Number.isNaN(val) || Math.abs(val - f.expected) > f.tol) {
+              allCorrect = false;
+            }
+          }
+        });
+
+        const feedback = document.getElementById("s3FeedbackBanner");
+        if (allCorrect) {
+          solvedMissions.add(m.id);
+          selectMission(currentMissionIdx);
+        } else {
+          feedback.className = "rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium bg-[#fff6df] text-[#92400e] border border-[#f2a900]";
+          feedback.textContent = "Not quite—check your units, simplification, and formula setup, then try again.";
+          feedback.classList.remove("hidden");
+        }
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          activeTab = Number(btn.dataset.tab);
+
+          document.getElementById("stage1Controls").classList.toggle("hidden", activeTab !== 1);
+          document.getElementById("stage2Controls").classList.toggle("hidden", activeTab !== 2);
+          document.getElementById("stage3Controls").classList.toggle("hidden", activeTab !== 3);
+
+          const captions = {
+            1: "Lay down radius-length segments (1 rad each) or sweep smoothly around USS Virginia's sonar ring, then change the ring radius r to observe why θ = s / r is invariant.",
+            2: "Choose a fractional slice family (π/6, π/4, π/3, π/2) and step around the circle to connect radian fractions with arc length and Unit Circle coordinates.",
+            3: "Solve each engineering and conversion task using s = rθ, v = rω, and π rad = 180°, then verify your answer below."
+          };
+          document.getElementById("canvasCaption").textContent = captions[activeTab];
+          render();
+        });
+      });
+
+      function handlePointer(e) {
+        if (activeTab !== 1) return;
+        const rect = canvas.getBoundingClientRect();
+        const size = getLogicalSize();
+        const dx = (e.clientX - rect.left) - size / 2;
+        const dy = size / 2 - (e.clientY - rect.top);
+        let ang = Math.atan2(dy, dx);
+        if (ang < 0) ang += Math.PI * 2;
+        s1State.theta = ang;
+        s1ThetaSlider.value = ang.toFixed(2);
+        render();
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (activeTab === 1) {
+          isDragging = true;
+          canvas.setPointerCapture(e.pointerId);
+          handlePointer(e);
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (isDragging && activeTab === 1) {
+          handlePointer(e);
+        }
+      });
+
+      canvas.addEventListener("pointerup", () => {
+        isDragging = false;
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      const copyBtn = document.getElementById("copySimLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const temp = document.createElement("textarea");
+          temp.value = window.location.href;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = "Link Copied!";
+          setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+        });
+      }
+
+      resizeCanvas();
+      selectMission(0);
+    });
+  </script>
+</body>
+</html>

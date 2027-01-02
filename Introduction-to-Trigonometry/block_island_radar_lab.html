@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation Navigation (Lesson 4.1): USS Virginia (SSN-774) Radar Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    /* Chariho Regional High School Brand Tokens */
+    :root {
+      --chariho-green: #004d26;
+      --chariho-green-dark: #00351a;
+      --chariho-green-light: #e8f3ed;
+      --chariho-gold: #f2a900;
+      --chariho-gold-soft: #fff6df;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    input[type="range"] {
+      accent-color: #004d26;
+    }
+
+    .tab-btn.active {
+      background-color: #ffffff;
+      color: #004d26;
+      border-bottom: 3px solid #f2a900;
+    }
+
+    .angle-preset.active-pill {
+      background-color: #004d26;
+      color: #ffffff;
+      border-color: #004d26;
+    }
+
+    .contact-pill.active-contact {
+      background-color: #004d26;
+      color: #ffffff;
+      border-color: #004d26;
+    }
+
+    .contact-pill.solved-contact {
+      border-color: #16a34a;
+    }
+
+    /* Textbook Math Typography Styling */
+    .textbook-step {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding: 0.5rem 0.65rem;
+      background-color: #fafcfb;
+      border-left: 2px solid #b7d6c5;
+      border-radius: 0.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .textbook-step {
+        grid-template-columns: minmax(190px, 230px) 1fr;
+        align-items: center;
+        gap: 0.75rem;
+      }
+    }
+
+    .textbook-reason {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #364940;
+    }
+
+    .textbook-eq {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 1.02rem;
+      color: #111827;
+      overflow-x: auto;
+    }
+
+    .tb-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.18em;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+
+    .tb-frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 0.2em 1px;
+    }
+
+    .tb-frac > span:last-child {
+      padding: 1px 0.2em 0;
+    }
+
+    .tb-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+    }
+
+    .tb-sqrt-rad {
+      border-top: 1px solid currentColor;
+      padding-left: 1px;
+    }
+  </style>
+</head>
+<body class="bg-[#f4f6f5] text-[#1b2420] antialiased p-3 sm:p-5">
+
+  <!-- Main Application Card Container -->
+  <div class="max-w-4xl mx-auto bg-white rounded-xl border border-[#d4ddd8] shadow-lg overflow-hidden">
+
+    <!-- Header Banner: Chariho Forest Green with Athletic Gold Border -->
+    <header class="bg-[#004d26] text-white px-5 py-4 sm:px-6 sm:py-5 border-b-4 border-[#f2a900] flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Operation Navigation (Lesson 4.1): USS Virginia (SSN-774) Radar Lab</h1>
+        <p class="text-xs sm:text-sm text-[#d9ebe1] mt-0.5">
+          Unit 4: Introduction to Trigonometry &bull; Stationed at (0, 0) South of Race Rock &amp; East of Little Gull
+        </p>
+      </div>
+      <button
+        type="button"
+        id="copySimLinkBtn"
+        class="px-3.5 py-2 rounded-lg bg-[#f2a900] hover:bg-[#e09c00] text-[#00351a] font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm shrink-0"
+      >
+        Copy Link
+      </button>
+    </header>
+
+    <!-- Navigation Tabs (Whiteboard-Sized High-Contrast Tabs) -->
+    <nav class="flex bg-[#00351a] border-b-2 border-[#d4ddd8]" role="tablist" aria-label="Simulation Stages">
+      <button
+        type="button"
+        class="tab-btn active flex-1 py-3.5 px-3 sm:px-5 text-sm sm:text-base font-bold text-[#cbe0d4] hover:text-white hover:bg-white/5 transition-colors border-b-4 border-transparent cursor-pointer"
+        data-tab="1"
+        role="tab"
+        aria-selected="true"
+      >
+        1. Radar Contact Fixes
+      </button>
+      <button
+        type="button"
+        class="tab-btn flex-1 py-3.5 px-3 sm:px-5 text-sm sm:text-base font-bold text-[#cbe0d4] hover:text-white hover:bg-white/5 transition-colors border-b-4 border-transparent cursor-pointer"
+        data-tab="2"
+        role="tab"
+        aria-selected="false"
+      >
+        2. Normalize Sonar Range (r &rarr; 1)
+      </button>
+      <button
+        type="button"
+        class="tab-btn flex-1 py-3.5 px-3 sm:px-5 text-sm sm:text-base font-bold text-[#cbe0d4] hover:text-white hover:bg-white/5 transition-colors border-b-4 border-transparent cursor-pointer"
+        data-tab="3"
+        role="tab"
+        aria-selected="false"
+      >
+        3. 360&deg; Sound Sweep (r = 1)
+      </button>
+    </nav>
+
+    <!-- Centered Square Radar Scope Viewport -->
+    <section class="px-4 pt-5 pb-3 sm:px-6 flex flex-col items-center bg-[#fafcfb] border-b border-[#d4ddd8]">
+      <div id="canvasWrapper" class="w-full max-w-[560px] aspect-square relative">
+        <canvas
+          id="radarCanvas"
+          class="w-full h-full block rounded-xl border-2 border-[#004d26] bg-[#081c14] cursor-pointer touch-none shadow-md"
+          aria-label="Interactive Long Island and Block Island Sound Submarine Radar Scope"
+        ></canvas>
+      </div>
+      <p id="canvasCaption" class="text-xs sm:text-sm text-[#52615a] mt-2.5 text-center max-w-xl">
+        Click any illuminated vessel or lighthouse contact on the radar scope (or choose one below) to view its given telemetry and solve for the unknown fix.
+      </p>
+    </section>
+
+    <!-- Controls & Readouts Arranged Cleanly Below the Canvas -->
+    <main class="p-4 sm:p-6 flex flex-col gap-4">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: CLICK-TO-SELECT RADAR CONTACTS & STUDENT CHECK     -->
+      <!-- ========================================================= -->
+      <div id="stage1Controls" class="flex flex-col gap-4">
+
+        <!-- Contact Selector Pills & Progress -->
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#00351a]">
+              Select Radar Contact (or Click Blip on Scope):
+            </span>
+            <span id="progressBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#e8f3ed] text-[#004d26] border border-[#b7d6c5]">
+              0 of 6 Contacts Solved
+            </span>
+          </div>
+          <div id="contactPillBar" class="flex flex-wrap gap-1.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Minimal Given Info & Target Question Card -->
+        <div class="bg-[#e8f3ed] border-l-4 border-[#004d26] p-4 rounded-lg">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+            <h2 id="missionTitle" class="font-bold text-[#00351a] text-sm sm:text-base">
+              Contact 1: Cross Sound Ferry
+            </h2>
+            <span id="skillTag" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-white text-[#004d26] border border-[#b7d6c5]">
+              Two Sides &rarr; Missing Side
+            </span>
+          </div>
+          <p id="missionPrompt" class="text-sm text-[#1b2420] leading-relaxed">
+            USS Virginia radar detects the Cross Sound Ferry in Quadrant I at Easting <strong>x = 8 nm</strong> and Northing <strong>y = 6 nm</strong>. Determine the direct slant range <strong>r</strong> (in nautical miles) from our submarine.
+          </p>
+        </div>
+
+        <!-- Minimal Telemetry Cards (Only Given Values Shown; Unknowns Masked as "?") -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">East / West (x)</div>
+            <div id="s1X" class="text-base sm:text-lg font-bold text-[#00351a] mt-0.5 tabular-nums">+8 nm</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">North / South (y)</div>
+            <div id="s1Y" class="text-base sm:text-lg font-bold text-[#00351a] mt-0.5 tabular-nums">+6 nm</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Slant Range (r)</div>
+            <div id="s1R" class="text-base sm:text-lg font-bold text-[#b45309] mt-0.5 tabular-nums">? (Solve)</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Sweep Angle (&theta;)</div>
+            <div id="s1Theta" class="text-base sm:text-lg font-bold text-[#52615a] mt-0.5 tabular-nums">&mdash;</div>
+          </div>
+        </div>
+
+        <!-- Student Answer Input Form -->
+        <form id="answerForm" class="bg-[#f8faf9] border border-[#d4ddd8] rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-end gap-3" id="inputFieldsContainer">
+            <!-- Dynamically injected 1 or 2 numeric inputs -->
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="submit"
+              id="checkAnswerBtn"
+              class="px-4 py-2 rounded-lg bg-[#004d26] hover:bg-[#00351a] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm"
+            >
+              Check My Solution
+            </button>
+            <button
+              type="button"
+              id="toggleSweepBtn"
+              class="px-3.5 py-2 rounded-lg bg-[#f2a900] hover:bg-[#e09c00] border border-[#d49200] text-[#00351a] font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm"
+            >
+              Pause Sweep
+            </button>
+            <label class="text-xs sm:text-sm font-medium text-[#1b2420] flex items-center gap-2 sm:ml-auto cursor-pointer select-none py-1">
+              <input type="checkbox" id="showCoastCheck" checked class="w-4 h-4 accent-[#004d26] rounded cursor-pointer" />
+              Show Chart Coastlines
+            </label>
+          </div>
+
+          <!-- Immediate Verification Feedback Banner -->
+          <div id="feedbackBanner" class="hidden rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium"></div>
+
+          <!-- Worked-Out Textbook Derivation Panel (Unlocked Upon Correct Solution) -->
+          <div id="workedSolutionPanel" class="hidden rounded-lg bg-white border border-[#b7d6c5] p-4 text-xs sm:text-sm text-[#1b2420] shadow-xs">
+            <h3 class="font-bold text-[#00351a] text-xs uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#004d26]"></span>
+              Worked-Out Mathematical Solution
+            </h3>
+            <div id="workedSolutionBody" class="space-y-2 leading-relaxed"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: NORMALIZE SONAR RANGE (r -> 1)                     -->
+      <!-- ========================================================= -->
+      <div id="stage2Controls" class="hidden flex flex-col gap-4">
+        <div class="bg-[#e8f3ed] border-l-4 border-[#004d26] p-4 rounded-lg">
+          <h2 class="font-bold text-[#00351a] text-sm sm:text-base mb-1">
+            Sonar Signal Normalization: Scaling Slant Range Down to r = 1
+          </h2>
+          <p class="text-sm text-[#1b2420] leading-relaxed">
+            Submarine sonar normalizes maximum range to <strong>r = 1 unit</strong> so operators on USS Virginia can read directional ratios directly. Select a special sweep angle below, then move the <strong>r</strong> slider from <strong>10.0 nm down to 1.0</strong> to observe how the right triangle scales onto the Unit Circle.
+          </p>
+        </div>
+
+        <!-- Special Angle Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-xs sm:text-sm text-[#00351a] mr-1">Special Sweep Angle:</span>
+          <button
+            type="button"
+            class="angle-preset active-pill px-3.5 py-2 rounded-lg border border-[#004d26] bg-white text-[#004d26] hover:bg-[#e8f3ed] font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+            data-angle="30"
+          >
+            30&deg;
+          </button>
+          <button
+            type="button"
+            class="angle-preset px-3.5 py-2 rounded-lg border border-[#004d26] bg-white text-[#004d26] hover:bg-[#e8f3ed] font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+            data-angle="45"
+          >
+            45&deg;
+          </button>
+          <button
+            type="button"
+            class="angle-preset px-3.5 py-2 rounded-lg border border-[#004d26] bg-white text-[#004d26] hover:bg-[#e8f3ed] font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+            data-angle="60"
+          >
+            60&deg;
+          </button>
+        </div>
+
+        <!-- Range Slider & Quick Snap Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex-1 min-w-[220px] bg-[#f8faf9] border border-[#d4ddd8] px-4 py-2.5 rounded-lg">
+            <label for="s2RSlider" class="flex justify-between text-xs sm:text-sm font-semibold text-[#00351a] mb-1.5">
+              <span>Sonar Range Ring (r):</span>
+              <span id="s2RLabel" class="tabular-nums">10.0 nm</span>
+            </label>
+            <input type="range" id="s2RSlider" min="1" max="10" step="0.5" value="10" class="w-full cursor-pointer" />
+          </div>
+          <button
+            type="button"
+            id="snapUnitBtn"
+            class="px-4 py-2.5 rounded-lg bg-[#f2a900] hover:bg-[#e09c00] border border-[#d49200] text-[#00351a] font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-sm"
+          >
+            Normalize to r = 1
+          </button>
+          <button
+            type="button"
+            id="resetTenBtn"
+            class="px-4 py-2.5 rounded-lg border border-[#004d26] bg-white hover:bg-[#e8f3ed] text-[#004d26] font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+          >
+            Reset to r = 10
+          </button>
+        </div>
+
+        <!-- Stage 2 Live Readouts -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Horizontal Leg (x)</div>
+            <div id="s2XVal" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">8.660</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Vertical Leg (y)</div>
+            <div id="s2YVal" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">5.000</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Hypotenuse (r)</div>
+            <div id="s2RVal" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">10.0</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Ratio (x/r, y/r)</div>
+            <div id="s2RatioVal" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">(&radic;3/2, 1/2)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: FULL 360° SOUND SWEEP (QUADRANTS I–IV)             -->
+      <!-- ========================================================= -->
+      <div id="stage3Controls" class="hidden flex flex-col gap-4">
+        <div class="bg-[#e8f3ed] border-l-4 border-[#004d26] p-4 rounded-lg">
+          <h2 class="font-bold text-[#00351a] text-sm sm:text-base mb-1">
+            Full 360&deg; Normalized Sound Sweep (r = 1 Unit Circle)
+          </h2>
+          <p class="text-sm text-[#1b2420] leading-relaxed">
+            Sweep the normalized <strong>r = 1</strong> beam across all four quadrants around USS Virginia. Observe how the reference triangle drops to the <strong>East–West (x) axis</strong> and how the coordinates <strong>(x, y) = (cos&theta;, sin&theta;)</strong> change sign by quadrant.
+          </p>
+        </div>
+
+        <!-- Angle Slider & Snap Toggle -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex-1 min-w-[220px] bg-[#f8faf9] border border-[#d4ddd8] px-4 py-2.5 rounded-lg">
+            <label for="s3AngleSlider" class="flex justify-between text-xs sm:text-sm font-semibold text-[#00351a] mb-1.5">
+              <span>Sweep Angle (&theta; from Due East):</span>
+              <span id="s3AngleLabel" class="tabular-nums">30&deg;</span>
+            </label>
+            <input type="range" id="s3AngleSlider" min="-360" max="360" step="15" value="30" class="w-full cursor-pointer" />
+          </div>
+          <label class="text-xs sm:text-sm font-medium text-[#1b2420] flex items-center gap-2 cursor-pointer select-none py-1">
+            <input type="checkbox" id="s3SnapSpecial" checked class="w-4 h-4 accent-[#004d26] rounded cursor-pointer" />
+            Snap to 15&deg; Special Angles
+          </label>
+        </div>
+
+        <!-- Stage 3 Live Readouts -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Quadrant</div>
+            <div id="s3QuadVal" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5">Quadrant I</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">Reference Angle (&theta;<sub>ref</sub>)</div>
+            <div id="s3RefVal" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">30&deg;</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">cos(&theta;) = x</div>
+            <div id="s3CosVal" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">&radic;3/2 (0.866)</div>
+          </div>
+          <div class="bg-white border border-[#d4ddd8] rounded-lg p-3">
+            <div class="text-[11px] uppercase tracking-wider text-[#52615a] font-semibold">sin(&theta;) = y</div>
+            <div id="s3SinVal" class="text-sm sm:text-base font-bold text-[#00351a] mt-0.5 tabular-nums">1/2 (0.500)</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Attribution Footer -->
+    <footer class="bg-[#f8faf9] border-t-2 border-[#004d26]/20 px-4 py-3 text-center text-xs text-[#52615a]">
+      Created by <span class="font-semibold text-[#004d26]">Robert Mayne</span> &bull; December 2026 &bull; Pre-Calculus CRA Unit Circle Lab
+    </footer>
+  </div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const canvas = document.getElementById("radarCanvas");
+      const wrapper = document.getElementById("canvasWrapper");
+      const ctx = canvas.getContext("2d");
+
+      let activeTab = 1;
+      let showCoast = true;
+      let sweepRunning = true;
+      let sweepAngleRad = 0;
+      let lastTimestamp = 0;
+      let isDraggingStage3 = false;
+
+      const contacts = [
+        {
+          id: "csf",
+          shortName: "1. Cross Sound Ferry",
+          name: "Cross Sound Ferry",
+          skillTag: "Two Sides → Missing Side r",
+          prompt: "USS Virginia radar detects the Cross Sound Ferry in Quadrant I at Easting x = 8 nm and Northing y = 6 nm. Determine the direct slant range r (in nautical miles) from our submarine.",
+          x: 8,
+          y: 6,
+          given: { x: "+8 nm", y: "+6 nm", r: "? (Solve)", theta: "—" },
+          canvasLabels: { x: "x = 8 nm", y: "y = 6 nm", r: "r = ?", showArc: false },
+          fields: [
+            { key: "r", label: "Slant Range r (nm)", expected: 10.0, tol: 0.15 }
+          ],
+          solutionSteps: [
+            { reason: "Pythagorean Theorem", latex: "x^2 + y^2 = r^2", fallback: "<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = <i>r</i><sup>2</sup>" },
+            { reason: "Substitute given coordinates", latex: "8^2 + 6^2 = r^2", fallback: "8<sup>2</sup> + 6<sup>2</sup> = <i>r</i><sup>2</sup>" },
+            { reason: "Simplify squares and add", latex: "64 + 36 = r^2 \\implies r^2 = 100", fallback: "64 + 36 = <i>r</i><sup>2</sup> &rArr; <i>r</i><sup>2</sup> = 100" },
+            { reason: "Take positive square root (r > 0)", latex: "r = \\sqrt{100} = 10.0\\text{ nm}", fallback: "<i>r</i> = &radic;<span class=\"tb-sqrt-rad\">100</span> = <strong>10.0 nm</strong>" }
+          ]
+        },
+        {
+          id: "ledge",
+          shortName: "2. Ledge Lighthouse",
+          name: "New London Ledge Lighthouse",
+          skillTag: "Two Sides → Missing Leg y",
+          prompt: "New London Ledge Lighthouse registers in Quadrant II at Easting x = -5 nm (5 nm West) with a direct slant range of r = 13 nm. Calculate its Northing y (in nautical miles).",
+          x: -5,
+          y: 12,
+          given: { x: "-5 nm", y: "? (Solve)", r: "13 nm", theta: "—" },
+          canvasLabels: { x: "x = -5 nm", y: "y = ?", r: "r = 13 nm", showArc: false },
+          fields: [
+            { key: "y", label: "Northing y (nm)", expected: 12.0, tol: 0.15 }
+          ],
+          solutionSteps: [
+            { reason: "Pythagorean Theorem", latex: "x^2 + y^2 = r^2", fallback: "<i>x</i><sup>2</sup> + <i>y</i><sup>2</sup> = <i>r</i><sup>2</sup>" },
+            { reason: "Substitute x = -5 and r = 13", latex: "(-5)^2 + y^2 = 13^2", fallback: "(&minus;5)<sup>2</sup> + <i>y</i><sup>2</sup> = 13<sup>2</sup>" },
+            { reason: "Subtract 25 from both sides", latex: "25 + y^2 = 169 \\implies y^2 = 144", fallback: "25 + <i>y</i><sup>2</sup> = 169 &rArr; <i>y</i><sup>2</sup> = 144" },
+            { reason: "Quadrant II (y > 0)", latex: "y = +\\sqrt{144} = 12.0\\text{ nm}", fallback: "<i>y</i> = +&radic;<span class=\"tb-sqrt-rad\">144</span> = <strong>12.0 nm</strong>" }
+          ]
+        },
+        {
+          id: "dawn",
+          shortName: "3. Dawn Princess",
+          name: "Dawn Princess (Cruise Ship)",
+          skillTag: "Two Sides → Angle θ",
+          prompt: "Sonar tracks the Dawn Princess in Quadrant III at Easting x = -12 nm and Northing y = -9 nm. Find the reference angle θ_ref inside the triangle and the standard sweep angle θ (0° to 360°) from due East.",
+          x: -12,
+          y: -9,
+          given: { x: "-12 nm", y: "-9 nm", r: "—", theta: "? (Solve)" },
+          canvasLabels: { x: "x = -12 nm", y: "y = -9 nm", r: "", showArc: true },
+          fields: [
+            { key: "ref", label: "Reference Angle θ_ref (°)", expected: 36.87, tol: 0.4 },
+            { key: "theta", label: "Standard Angle θ (°)", expected: 216.87, tol: 0.4 }
+          ],
+          solutionSteps: [
+            { reason: "Tangent ratio for reference angle", latex: "\\tan(\\theta_{\\text{ref}}) = \\frac{|y|}{|x|} = \\frac{9}{12} = \\frac{3}{4}", fallback: "tan(<i>&theta;</i><sub>ref</sub>) = <span class=\"tb-frac\"><span>|<i>y</i>|</span><span>|<i>x</i>|</span></span> = <span class=\"tb-frac\"><span>9</span><span>12</span></span> = <span class=\"tb-frac\"><span>3</span><span>4</span></span>" },
+            { reason: "Apply inverse tangent", latex: "\\theta_{\\text{ref}} = \\tan^{-1}\\!\\left(\\frac{3}{4}\\right) \\approx 36.87^\\circ", fallback: "<i>&theta;</i><sub>ref</sub> = tan<sup>&minus;1</sup>(<span class=\"tb-frac\"><span>3</span><span>4</span></span>) &approx; <strong>36.87&deg;</strong>" },
+            { reason: "Quadrant III standard angle", latex: "\\theta = 180^\\circ + \\theta_{\\text{ref}} = 180^\\circ + 36.87^\\circ = 216.87^\\circ", fallback: "<i>&theta;</i> = 180&deg; + <i>&theta;</i><sub>ref</sub> = 180&deg; + 36.87&deg; = <strong>216.87&deg;</strong>" }
+          ]
+        },
+        {
+          id: "uscg",
+          shortName: "4. USCG Cutter",
+          name: "USCG Cutter (Station New London)",
+          skillTag: "Two Sides → Angle θ",
+          prompt: "Radar picks up a Coast Guard cutter in Quadrant IV at Easting x = 12 nm and slant range r = 15 nm. Determine the standard counterclockwise sweep angle θ (0° to 360°) from due East.",
+          x: 12,
+          y: -9,
+          given: { x: "+12 nm", y: "—", r: "15 nm", theta: "? (Solve)" },
+          canvasLabels: { x: "x = 12 nm", y: "", r: "r = 15 nm", showArc: true },
+          fields: [
+            { key: "theta", label: "Standard Angle θ (°)", expected: 323.13, tol: 0.4 }
+          ],
+          solutionSteps: [
+            { reason: "Cosine ratio for reference angle", latex: "\\cos(\\theta_{\\text{ref}}) = \\frac{x}{r} = \\frac{12}{15} = \\frac{4}{5}", fallback: "cos(<i>&theta;</i><sub>ref</sub>) = <span class=\"tb-frac\"><span><i>x</i></span><span><i>r</i></span></span> = <span class=\"tb-frac\"><span>12</span><span>15</span></span> = <span class=\"tb-frac\"><span>4</span><span>5</span></span>" },
+            { reason: "Apply inverse cosine", latex: "\\theta_{\\text{ref}} = \\cos^{-1}\\!\\left(\\frac{4}{5}\\right) \\approx 36.87^\\circ", fallback: "<i>&theta;</i><sub>ref</sub> = cos<sup>&minus;1</sup>(<span class=\"tb-frac\"><span>4</span><span>5</span></span>) &approx; 36.87&deg;" },
+            { reason: "Quadrant IV standard angle", latex: "\\theta = 360^\\circ - \\theta_{\\text{ref}} = 360^\\circ - 36.87^\\circ = 323.13^\\circ", fallback: "<i>&theta;</i> = 360&deg; &minus; <i>&theta;</i><sub>ref</sub> = 360&deg; &minus; 36.87&deg; = <strong>323.13&deg;</strong>" }
+          ]
+        },
+        {
+          id: "bif",
+          shortName: "5. Block Island Ferry",
+          name: "Block Island High-Speed Ferry",
+          skillTag: "Angle + Hypotenuse → Legs (x, y)",
+          prompt: "Radar locks onto the Block Island Ferry at slant range r = 14 nm on a standard sweep angle of θ = 30° (Quadrant I). Calculate its Easting x and Northing y coordinates.",
+          x: 14 * Math.cos(Math.PI / 6),
+          y: 14 * Math.sin(Math.PI / 6),
+          given: { x: "? (Solve)", y: "? (Solve)", r: "14 nm", theta: "30°" },
+          canvasLabels: { x: "x = ?", y: "y = ?", r: "r = 14 nm", showArc: true },
+          fields: [
+            { key: "x", label: "Easting x (nm)", expected: 14 * Math.cos(Math.PI / 6), tol: 0.15 },
+            { key: "y", label: "Northing y (nm)", expected: 7.0, tol: 0.15 }
+          ],
+          solutionSteps: [
+            { reason: "Horizontal component (cosine)", latex: "\\cos(30^\\circ) = \\frac{x}{14} \\implies x = 14\\cos(30^\\circ)", fallback: "cos(30&deg;) = <span class=\"tb-frac\"><span><i>x</i></span><span>14</span></span> &rArr; <i>x</i> = 14 cos(30&deg;)" },
+            { reason: "Exact 30°-60°-90° value for x", latex: "x = 14\\!\\left(\\frac{\\sqrt{3}}{2}\\right) = 7\\sqrt{3} \\approx 12.12\\text{ nm}", fallback: "<i>x</i> = 14(<span class=\"tb-frac\"><span>&radic;<span class=\"tb-sqrt-rad\">3</span></span><span>2</span></span>) = 7&radic;<span class=\"tb-sqrt-rad\">3</span> &approx; <strong>12.12 nm</strong>" },
+            { reason: "Vertical component (sine)", latex: "\\sin(30^\\circ) = \\frac{y}{14} \\implies y = 14\\sin(30^\\circ)", fallback: "sin(30&deg;) = <span class=\"tb-frac\"><span><i>y</i></span><span>14</span></span> &rArr; <i>y</i> = 14 sin(30&deg;)" },
+            { reason: "Exact 30°-60°-90° value for y", latex: "y = 14\\!\\left(\\frac{1}{2}\\right) = 7.00\\text{ nm}", fallback: "<i>y</i> = 14(<span class=\"tb-frac\"><span>1</span><span>2</span></span>) = <strong>7.00 nm</strong>" }
+          ]
+        },
+        {
+          id: "racerock",
+          shortName: "6. Race Rock Buoy",
+          name: "Race Rock Channel Buoy",
+          skillTag: "Angle + Leg → Hypotenuse r",
+          prompt: "A navigation buoy near Race Rock lies on a standard sweep angle of θ = 135° (Quadrant II) at Northing y = 7 nm. Find its direct slant range r from USS Virginia.",
+          x: -7,
+          y: 7,
+          given: { x: "—", y: "+7 nm", r: "? (Solve)", theta: "135°" },
+          canvasLabels: { x: "", y: "y = 7 nm", r: "r = ?", showArc: true },
+          fields: [
+            { key: "r", label: "Slant Range r (nm)", expected: 7 * Math.SQRT2, tol: 0.15 }
+          ],
+          solutionSteps: [
+            { reason: "Quadrant II reference angle", latex: "\\theta_{\\text{ref}} = 180^\\circ - 135^\\circ = 45^\\circ", fallback: "<i>&theta;</i><sub>ref</sub> = 180&deg; &minus; 135&deg; = 45&deg;" },
+            { reason: "Sine ratio relating y and r", latex: "\\sin(45^\\circ) = \\frac{y}{r} \\implies \\frac{\\sqrt{2}}{2} = \\frac{7}{r}", fallback: "sin(45&deg;) = <span class=\"tb-frac\"><span><i>y</i></span><span><i>r</i></span></span> &rArr; <span class=\"tb-frac\"><span>&radic;<span class=\"tb-sqrt-rad\">2</span></span><span>2</span></span> = <span class=\"tb-frac\"><span>7</span><span><i>r</i></span></span>" },
+            { reason: "Solve for r and rationalize", latex: "r = \\frac{14}{\\sqrt{2}} = \\frac{14\\sqrt{2}}{2} = 7\\sqrt{2} \\approx 9.90\\text{ nm}", fallback: "<i>r</i> = <span class=\"tb-frac\"><span>14</span><span>&radic;<span class=\"tb-sqrt-rad\">2</span></span></span> = <span class=\"tb-frac\"><span>14&radic;<span class=\"tb-sqrt-rad\">2</span></span><span>2</span></span> = 7&radic;<span class=\"tb-sqrt-rad\">2</span> &approx; <strong>9.90 nm</strong>" }
+          ]
+        }
+      ];
+
+      let currentContactIdx = 0;
+      const solvedSet = new Set();
+      const contactLastPing = {};
+      contacts.forEach((c, idx) => { contactLastPing[c.id] = idx === 0 ? 1.0 : 0.35; });
+
+      let s2State = { angleDeg: 30, r: 10 };
+      let s3State = { angleDeg: 30 };
+
+      const coastlines = [
+        {
+          name: "Connecticut Shoreline (Harkness to Groton / Noank)",
+          closed: false,
+          pts: [
+            [-16.0, 9.8], [-11.5, 9.2], [-8.5, 8.8], [-6.2, 8.5],
+            [-4.5, 9.4], [-2.0, 9.8], [1.5, 10.2], [5.5, 10.8], [10.0, 11.4]
+          ]
+        },
+        {
+          name: "Fishers Island (NY)",
+          closed: true,
+          pts: [
+            [1.6, 2.2], [4.2, 3.4], [7.8, 4.9], [11.5, 6.2],
+            [12.2, 5.1], [8.5, 3.6], [4.5, 1.9], [2.0, 1.2]
+          ]
+        },
+        {
+          name: "Little Gull & Great Gull Islands",
+          closed: true,
+          pts: [
+            [-7.2, -0.4], [-6.4, 0.2], [-5.2, 0.5], [-5.6, -0.4], [-6.8, -0.8]
+          ]
+        },
+        {
+          name: "Plum Island / Orient Point",
+          closed: false,
+          pts: [
+            [-16.0, -4.5], [-13.2, -3.4], [-10.8, -2.5], [-12.0, -4.2], [-16.0, -6.0]
+          ]
+        }
+      ];
+
+      const landmarks = [
+        { name: "Race Rock Lt.", x: 0.0, y: 2.1 },
+        { name: "New London Ledge Lt.", x: -5.0, y: 8.6 },
+        { name: "Little Gull Is. Lt.", x: -6.8, y: 0.0 }
+      ];
+
+      function resizeCanvas() {
+        const rect = wrapper.getBoundingClientRect();
+        const size = Math.max(280, Math.floor(rect.width || 560));
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        render();
+      }
+
+      function getLogicalSize() {
+        return wrapper.getBoundingClientRect().width || 560;
+      }
+
+      function toCanvas(gx, gy, maxRange) {
+        const size = getLogicalSize();
+        const cx = size / 2;
+        const cy = size / 2;
+        const scale = (size * 0.44) / maxRange;
+        return {
+          px: cx + gx * scale,
+          py: cy - gy * scale,
+          scale
+        };
+      }
+
+      function fromCanvas(px, py, maxRange) {
+        const size = getLogicalSize();
+        const cx = size / 2;
+        const cy = size / 2;
+        const scale = (size * 0.44) / maxRange;
+        return {
+          gx: (px - cx) / scale,
+          gy: (cy - py) / scale
+        };
+      }
+
+      function drawRadarBase(maxRange, ringStep, showGeography) {
+        const size = getLogicalSize();
+        const cx = size / 2;
+        const cy = size / 2;
+        const { scale } = toCanvas(0, 0, maxRange);
+
+        ctx.clearRect(0, 0, size, size);
+
+        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, size * 0.5);
+        grad.addColorStop(0, "#0e3022");
+        grad.addColorStop(1, "#06140e");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        if (showGeography) {
+          coastlines.forEach(poly => {
+            ctx.beginPath();
+            poly.pts.forEach((pt, idx) => {
+              const { px, py } = toCanvas(pt[0], pt[1], maxRange);
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            if (poly.closed) {
+              ctx.closePath();
+              ctx.fillStyle = "rgba(25, 72, 49, 0.72)";
+              ctx.fill();
+            }
+            ctx.strokeStyle = "#3e8e66";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          });
+
+          landmarks.forEach(lm => {
+            const { px, py } = toCanvas(lm.x, lm.y, maxRange);
+            ctx.fillStyle = "#9bd4b6";
+            ctx.beginPath();
+            ctx.arc(px, py, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "rgba(155, 212, 182, 0.85)";
+            ctx.font = "10.5px Inter, sans-serif";
+            ctx.fillText(lm.name, px + 6, py - 4);
+          });
+        }
+
+        ctx.strokeStyle = "rgba(114, 214, 162, 0.11)";
+        ctx.lineWidth = 1;
+        const gridStep = maxRange <= 2 ? 0.5 : (maxRange <= 10 ? 2 : 4);
+        for (let g = -maxRange; g <= maxRange + 0.001; g += gridStep) {
+          const p1 = toCanvas(g, -maxRange, maxRange);
+          const p2 = toCanvas(g, maxRange, maxRange);
+          ctx.beginPath();
+          ctx.moveTo(p1.px, p1.py);
+          ctx.lineTo(p2.px, p2.py);
+          ctx.stroke();
+
+          const p3 = toCanvas(-maxRange, g, maxRange);
+          const p4 = toCanvas(maxRange, g, maxRange);
+          ctx.beginPath();
+          ctx.moveTo(p3.px, p3.py);
+          ctx.lineTo(p4.px, p4.py);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = "rgba(114, 214, 162, 0.28)";
+        ctx.fillStyle = "rgba(155, 212, 182, 0.65)";
+        ctx.font = "10.5px Inter, sans-serif";
+        for (let r = ringStep; r <= maxRange + 0.001; r += ringStep) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+          ctx.stroke();
+          const labelText = maxRange <= 1.5 ? r.toFixed(1) : `${r} nm`;
+          ctx.fillText(labelText, cx + 4, cy - r * scale + 12);
+        }
+
+        ctx.strokeStyle = "rgba(155, 212, 182, 0.6)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(16, cy);
+        ctx.lineTo(size - 16, cy);
+        ctx.moveTo(cx, 16);
+        ctx.lineTo(cx, size - 16);
+        ctx.stroke();
+
+        ctx.fillStyle = "#d9ebe1";
+        ctx.font = "bold 11.5px Inter, sans-serif";
+        ctx.fillText("E (0°)", size - 48, cy - 7);
+        ctx.fillText("N (90°)", cx + 7, 26);
+        ctx.fillText("W (180°)", 20, cy - 7);
+        ctx.fillText("S (270°)", cx + 7, size - 18);
+      }
+
+      function drawRadarSweep(maxRange) {
+        const size = getLogicalSize();
+        const cx = size / 2;
+        const cy = size / 2;
+        const radius = size * 0.44;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-sweepAngleRad);
+
+        const trailSpan = 0.55;
+        const steps = 18;
+        for (let i = 0; i < steps; i++) {
+          const a0 = (i / steps) * trailSpan;
+          const a1 = ((i + 1) / steps) * trailSpan;
+          const alpha = 0.20 * (1 - i / steps);
+          ctx.fillStyle = `rgba(74, 222, 128, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, radius, a0, a1);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = "rgba(134, 239, 172, 0.85)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(radius, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSubmarineOrigin(alignLeft = false) {
+        const size = getLogicalSize();
+        const cx = size / 2;
+        const cy = size / 2;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#004d26";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#d9ebe1";
+        ctx.font = "bold 10.5px Inter, sans-serif";
+        if (alignLeft) {
+          ctx.textAlign = "right";
+          ctx.fillText("USS Virginia (0,0)", cx - 10, cy + 14);
+          ctx.textAlign = "left";
+        } else {
+          ctx.fillText("USS Virginia (0,0)", cx + 9, cy + 14);
+        }
+      }
+
+      function drawReferenceTriangle(gx, gy, maxRange, labels) {
+        const origin = toCanvas(0, 0, maxRange);
+        const foot = toCanvas(gx, 0, maxRange);
+        const target = toCanvas(gx, gy, maxRange);
+
+        ctx.fillStyle = "rgba(242, 169, 0, 0.16)";
+        ctx.beginPath();
+        ctx.moveTo(origin.px, origin.py);
+        ctx.lineTo(foot.px, foot.py);
+        ctx.lineTo(target.px, target.py);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#4ade80";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(origin.px, origin.py);
+        ctx.lineTo(foot.px, foot.py);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(foot.px, foot.py);
+        ctx.lineTo(target.px, target.py);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#f2a900";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(origin.px, origin.py);
+        ctx.lineTo(target.px, target.py);
+        ctx.stroke();
+
+        if (Math.abs(gx) > 0.08 && Math.abs(gy) > 0.08) {
+          const sq = 10;
+          const sx = gx >= 0 ? -sq : sq;
+          const sy = gy >= 0 ? -sq : sq;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(foot.px, foot.py, sx, sy);
+        }
+
+        if (labels.showArc !== false) {
+          const thetaRad = Math.atan2(gy, gx);
+          const arcRadius = 30;
+          ctx.strokeStyle = "#f2a900";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (thetaRad >= 0) {
+            ctx.arc(origin.px, origin.py, arcRadius, 0, -thetaRad, true);
+          } else {
+            ctx.arc(origin.px, origin.py, arcRadius, 0, -thetaRad, false);
+          }
+          ctx.stroke();
+        }
+
+        ctx.font = "bold 12px Inter, sans-serif";
+        if (labels.x) {
+          ctx.fillStyle = "#86efac";
+          const yOff = gy >= 0 ? 18 : -8;
+          ctx.fillText(labels.x, (origin.px + foot.px) / 2 - 24, foot.py + yOff);
+        }
+        if (labels.y) {
+          ctx.fillStyle = "#7dd3fc";
+          const xOff = gx >= 0 ? 8 : -64;
+          ctx.fillText(labels.y, foot.px + xOff, (foot.py + target.py) / 2 + 4);
+        }
+        if (labels.r) {
+          ctx.fillStyle = "#fde047";
+          ctx.fillText(labels.r, (origin.px + target.px) / 2 - 26, (origin.py + target.py) / 2 - 10);
+        }
+        if (labels.coord) {
+          ctx.fillStyle = "#ffffff";
+          const cxOff = gx >= 0 ? 11 : -105;
+          const cyOff = gy >= 0 ? -10 : 18;
+          ctx.fillText(labels.coord, target.px + cxOff, target.py + cyOff);
+        }
+      }
+
+      function getExactSpecialStrings(angleDeg) {
+        const norm = ((angleDeg % 360) + 360) % 360;
+        const map = {
+          0:   { cos: "1", sin: "0" },
+          30:  { cos: "√3/2", sin: "1/2" },
+          45:  { cos: "√2/2", sin: "√2/2" },
+          60:  { cos: "1/2", sin: "√3/2" },
+          90:  { cos: "0", sin: "1" },
+          120: { cos: "-1/2", sin: "√3/2" },
+          135: { cos: "-√2/2", sin: "√2/2" },
+          150: { cos: "-√3/2", sin: "1/2" },
+          180: { cos: "-1", sin: "0" },
+          210: { cos: "-√3/2", sin: "-1/2" },
+          225: { cos: "-√2/2", sin: "-√2/2" },
+          240: { cos: "-1/2", sin: "-√3/2" },
+          270: { cos: "0", sin: "-1" },
+          300: { cos: "1/2", sin: "-√3/2" },
+          315: { cos: "√2/2", sin: "-√2/2" },
+          330: { cos: "√3/2", sin: "-1/2" }
+        };
+        if (map[norm]) return map[norm];
+        const rad = (angleDeg * Math.PI) / 180;
+        return {
+          cos: Math.cos(rad).toFixed(3),
+          sin: Math.sin(rad).toFixed(3)
+        };
+      }
+
+      function render() {
+        if (activeTab === 1) {
+          drawRadarBase(16, 4, showCoast);
+          drawRadarSweep(16);
+
+          const activeContact = contacts[currentContactIdx];
+          const isSolved = solvedSet.has(activeContact.id);
+          const rVal = Math.hypot(activeContact.x, activeContact.y);
+
+          drawReferenceTriangle(activeContact.x, activeContact.y, 16, {
+            x: isSolved ? `x = ${activeContact.x.toFixed(1)}` : activeContact.canvasLabels.x,
+            y: isSolved ? `y = ${activeContact.y.toFixed(1)}` : activeContact.canvasLabels.y,
+            r: isSolved ? `r = ${rVal.toFixed(1)}` : activeContact.canvasLabels.r,
+            showArc: isSolved ? true : activeContact.canvasLabels.showArc
+          });
+
+          contacts.forEach((c, idx) => {
+            const { px, py } = toCanvas(c.x, c.y, 16);
+            const selected = idx === currentContactIdx;
+            const solved = solvedSet.has(c.id);
+            const ping = contactLastPing[c.id] || 0.35;
+
+            if (ping > 0.05 || selected) {
+              ctx.strokeStyle = selected
+                ? "rgba(242, 169, 0, 0.85)"
+                : `rgba(74, 222, 128, ${(ping * 0.7).toFixed(2)})`;
+              ctx.lineWidth = selected ? 2 : 1.5;
+              ctx.beginPath();
+              ctx.arc(px, py, selected ? 14 : 10 + (1 - ping) * 6, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = selected ? "#f2a900" : (solved ? "#4ade80" : "#38bdf8");
+            ctx.beginPath();
+            ctx.arc(px, py, selected ? 7 : 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = selected ? "#fde047" : "#d9ebe1";
+            ctx.font = selected ? "bold 11.5px Inter, sans-serif" : "10.5px Inter, sans-serif";
+            const labelX = c.x >= 0 ? px + 10 : px - (c.name.length * 5.8 + 10);
+            const labelY = c.y >= 0 ? py - 9 : py + 15;
+            ctx.fillText(c.name, labelX, labelY);
+          });
+
+          drawSubmarineOrigin();
+
+        } else if (activeTab === 2) {
+          const maxRange = s2State.r <= 2 ? 1.5 : 10.5;
+          const ringStep = s2State.r <= 2 ? 0.5 : 2;
+          drawRadarBase(maxRange, ringStep, false);
+
+          const origin = toCanvas(0, 0, maxRange);
+          ctx.strokeStyle = "#f2a900";
+          ctx.setLineDash([5, 5]);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(origin.px, origin.py, 1 * origin.scale, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const rad = (s2State.angleDeg * Math.PI) / 180;
+          const gx = s2State.r * Math.cos(rad);
+          const gy = s2State.r * Math.sin(rad);
+          const sp = getExactSpecialStrings(s2State.angleDeg);
+          const isUnit = Math.abs(s2State.r - 1) < 0.01;
+
+          drawReferenceTriangle(gx, gy, maxRange, {
+            x: isUnit ? sp.cos : gx.toFixed(2),
+            y: isUnit ? sp.sin : gy.toFixed(2),
+            r: `r = ${s2State.r}`,
+            coord: isUnit ? `(${sp.cos}, ${sp.sin})` : `(${gx.toFixed(2)}, ${gy.toFixed(2)})`,
+            showArc: true
+          });
+
+          const tgt = toCanvas(gx, gy, maxRange);
+          ctx.fillStyle = "#f2a900";
+          ctx.beginPath();
+          ctx.arc(tgt.px, tgt.py, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          drawSubmarineOrigin(true);
+
+          document.getElementById("s2RLabel").textContent = `${s2State.r.toFixed(1)} nm`;
+          document.getElementById("s2XVal").textContent = isUnit ? `${sp.cos} (${gx.toFixed(3)})` : gx.toFixed(3);
+          document.getElementById("s2YVal").textContent = isUnit ? `${sp.sin} (${gy.toFixed(3)})` : gy.toFixed(3);
+          document.getElementById("s2RVal").textContent = s2State.r.toFixed(1);
+          document.getElementById("s2RatioVal").textContent = `(${sp.cos}, ${sp.sin})`;
+
+        } else if (activeTab === 3) {
+          drawRadarBase(1.25, 0.5, false);
+          const origin = toCanvas(0, 0, 1.25);
+
+          ctx.strokeStyle = "#f2a900";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(origin.px, origin.py, 1 * origin.scale, 0, Math.PI * 2);
+          ctx.stroke();
+
+          const rad = (s3State.angleDeg * Math.PI) / 180;
+          const gx = Math.cos(rad);
+          const gy = Math.sin(rad);
+          const sp = getExactSpecialStrings(s3State.angleDeg);
+
+          drawReferenceTriangle(gx, gy, 1.25, {
+            x: sp.cos,
+            y: sp.sin,
+            r: "r = 1",
+            coord: `(${sp.cos}, ${sp.sin})`,
+            showArc: true
+          });
+
+          const tgt = toCanvas(gx, gy, 1.25);
+          ctx.fillStyle = "#f2a900";
+          ctx.beginPath();
+          ctx.arc(tgt.px, tgt.py, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          drawSubmarineOrigin(true);
+
+          const norm = ((s3State.angleDeg % 360) + 360) % 360;
+          let quad = "Quadrantal Axis";
+          let ref = norm;
+          if (norm > 0 && norm < 90) { quad = "Quadrant I"; ref = norm; }
+          else if (norm > 90 && norm < 180) { quad = "Quadrant II"; ref = 180 - norm; }
+          else if (norm > 180 && norm < 270) { quad = "Quadrant III"; ref = norm - 180; }
+          else if (norm > 270 && norm < 360) { quad = "Quadrant IV"; ref = 360 - norm; }
+          else { ref = (norm === 90 || norm === 270) ? 90 : 0; }
+
+          document.getElementById("s3AngleLabel").textContent = `${s3State.angleDeg}°`;
+          document.getElementById("s3QuadVal").textContent = quad;
+          document.getElementById("s3RefVal").textContent = `${ref}°`;
+          document.getElementById("s3CosVal").textContent = `${sp.cos} (${gx.toFixed(3)})`;
+          document.getElementById("s3SinVal").textContent = `${sp.sin} (${gy.toFixed(3)})`;
+        }
+      }
+
+      function animate(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = (timestamp - lastTimestamp) / 1000;
+        lastTimestamp = timestamp;
+
+        if (activeTab === 1 && sweepRunning) {
+          sweepAngleRad = (sweepAngleRad + dt * 1.15) % (Math.PI * 2);
+
+          contacts.forEach(c => {
+            let cAngle = Math.atan2(c.y, c.x);
+            if (cAngle < 0) cAngle += Math.PI * 2;
+            const diff = Math.abs(sweepAngleRad - cAngle);
+            if (diff < 0.08 || Math.abs(diff - Math.PI * 2) < 0.08) {
+              contactLastPing[c.id] = 1.0;
+            } else {
+              contactLastPing[c.id] = Math.max(0.2, (contactLastPing[c.id] || 0.2) - dt * 0.25);
+            }
+          });
+
+          render();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      function renderContactPills() {
+        const bar = document.getElementById("contactPillBar");
+        bar.innerHTML = "";
+        contacts.forEach((c, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSelected = idx === currentContactIdx;
+          const isSolved = solvedSet.has(c.id);
+          btn.className = `contact-pill px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
+            isSelected
+              ? "active-contact"
+              : "bg-white border-[#d4ddd8] text-[#1b2420] hover:bg-[#e8f3ed]"
+          } ${isSolved ? "solved-contact" : ""}`;
+          btn.textContent = isSolved ? `✓ ${c.shortName}` : c.shortName;
+          btn.addEventListener("click", () => selectContact(idx));
+          bar.appendChild(btn);
+        });
+
+        document.getElementById("progressBadge").textContent = `${solvedSet.size} of ${contacts.length} Contacts Solved`;
+      }
+
+      function selectContact(idx) {
+        currentContactIdx = idx;
+        const c = contacts[idx];
+        const isSolved = solvedSet.has(c.id);
+        const rVal = Math.hypot(c.x, c.y);
+        let degVal = (Math.atan2(c.y, c.x) * 180) / Math.PI;
+        if (degVal < 0) degVal += 360;
+
+        document.getElementById("missionTitle").textContent = `Contact ${idx + 1}: ${c.name}`;
+        document.getElementById("skillTag").textContent = c.skillTag;
+        document.getElementById("missionPrompt").textContent = c.prompt;
+
+        document.getElementById("s1X").textContent = isSolved ? `${c.x.toFixed(1)} nm` : c.given.x;
+        document.getElementById("s1Y").textContent = isSolved ? `${c.y.toFixed(1)} nm` : c.given.y;
+        document.getElementById("s1R").textContent = isSolved ? `${rVal.toFixed(2)} nm` : c.given.r;
+        document.getElementById("s1Theta").textContent = isSolved ? `${degVal.toFixed(1)}°` : c.given.theta;
+
+        const fieldsDiv = document.getElementById("inputFieldsContainer");
+        fieldsDiv.innerHTML = "";
+        c.fields.forEach(f => {
+          const wrap = document.createElement("div");
+          wrap.className = "flex-1 min-w-[170px]";
+
+          const lbl = document.createElement("label");
+          lbl.className = "block text-xs font-bold text-[#00351a] mb-1";
+          lbl.textContent = f.label;
+          wrap.appendChild(lbl);
+
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.step = "any";
+          inp.required = true;
+          inp.id = `field_${f.key}`;
+          if (isSolved) inp.value = f.expected.toFixed(2);
+          inp.className = "w-full px-3 py-2 rounded-lg border border-[#b7c7bf] bg-white text-sm font-semibold text-[#1b2420] focus:outline-none focus:border-[#004d26]";
+          wrap.appendChild(inp);
+
+          fieldsDiv.appendChild(wrap);
+        });
+
+        const feedback = document.getElementById("feedbackBanner");
+        const solPanel = document.getElementById("workedSolutionPanel");
+        const solBody = document.getElementById("workedSolutionBody");
+
+        if (isSolved) {
+          feedback.className = "rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium bg-[#e8f3ed] text-[#004d26] border border-[#86efac]";
+          feedback.textContent = "Correct — contact fix verified. Review the worked solution below, or select another contact on the radar scope.";
+          solBody.innerHTML = "";
+          c.solutionSteps.forEach(step => {
+            const row = document.createElement("div");
+            row.className = "textbook-step";
+
+            const reasonEl = document.createElement("div");
+            reasonEl.className = "textbook-reason";
+            reasonEl.textContent = step.reason;
+
+            const eqEl = document.createElement("div");
+            eqEl.className = "textbook-eq";
+            if (window.katex && typeof window.katex.render === "function") {
+              try {
+                window.katex.render(step.latex, eqEl, { throwOnError: false, displayMode: false });
+              } catch (err) {
+                eqEl.innerHTML = step.fallback;
+              }
+            } else {
+              eqEl.innerHTML = step.fallback;
+            }
+
+            row.appendChild(reasonEl);
+            row.appendChild(eqEl);
+            solBody.appendChild(row);
+          });
+          solPanel.classList.remove("hidden");
+        } else {
+          feedback.classList.add("hidden");
+          solPanel.classList.add("hidden");
+          solBody.innerHTML = "";
+        }
+
+        renderContactPills();
+        render();
+      }
+
+      document.getElementById("answerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const c = contacts[currentContactIdx];
+
+        let allCorrect = true;
+        c.fields.forEach(f => {
+          const inp = document.getElementById(`field_${f.key}`);
+          const val = parseFloat(inp.value);
+          if (Number.isNaN(val) || Math.abs(val - f.expected) > f.tol) {
+            allCorrect = false;
+          }
+        });
+
+        const feedback = document.getElementById("feedbackBanner");
+
+        if (allCorrect) {
+          solvedSet.add(c.id);
+          selectContact(currentContactIdx);
+        } else {
+          feedback.className = "rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium bg-[#fff6df] text-[#92400e] border border-[#f2a900]";
+          feedback.textContent = "Not quite—check your setup and try again.";
+          feedback.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("toggleSweepBtn").addEventListener("click", (e) => {
+        sweepRunning = !sweepRunning;
+        e.target.textContent = sweepRunning ? "Pause Sweep" : "Resume Sweep";
+        render();
+      });
+
+      document.getElementById("showCoastCheck").addEventListener("change", (e) => {
+        showCoast = e.target.checked;
+        render();
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          activeTab = Number(btn.dataset.tab);
+
+          document.getElementById("stage1Controls").classList.toggle("hidden", activeTab !== 1);
+          document.getElementById("stage2Controls").classList.toggle("hidden", activeTab !== 2);
+          document.getElementById("stage3Controls").classList.toggle("hidden", activeTab !== 3);
+
+          const captions = {
+            1: "Click any illuminated vessel or lighthouse contact on the radar scope (or choose one below) to view its given telemetry and solve for the unknown fix.",
+            2: "Use the Range Ring slider to shrink the special right triangle onto the dashed Unit Circle (r = 1).",
+            3: "Drag around the Unit Circle or use the angle slider to observe reference triangles and quadrant signs."
+          };
+          document.getElementById("canvasCaption").textContent = captions[activeTab];
+          render();
+        });
+      });
+
+      document.querySelectorAll(".angle-preset").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".angle-preset").forEach(b => b.classList.remove("active-pill"));
+          btn.classList.add("active-pill");
+          s2State.angleDeg = Number(btn.dataset.angle);
+          render();
+        });
+      });
+
+      const s2Slider = document.getElementById("s2RSlider");
+      s2Slider.addEventListener("input", () => {
+        s2State.r = Number(s2Slider.value);
+        render();
+      });
+
+      document.getElementById("snapUnitBtn").addEventListener("click", () => {
+        s2State.r = 1;
+        s2Slider.value = 1;
+        render();
+      });
+
+      document.getElementById("resetTenBtn").addEventListener("click", () => {
+        s2State.r = 10;
+        s2Slider.value = 10;
+        render();
+      });
+
+      const s3Slider = document.getElementById("s3AngleSlider");
+      s3Slider.addEventListener("input", () => {
+        s3State.angleDeg = Number(s3Slider.value);
+        render();
+      });
+
+      document.getElementById("s3SnapSpecial").addEventListener("change", (e) => {
+        s3Slider.step = e.target.checked ? 15 : 1;
+      });
+
+      function handleCanvasPointer(e, isDown) {
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        if (activeTab === 1 && isDown) {
+          let closestIdx = -1;
+          let minDist = 26;
+          contacts.forEach((c, idx) => {
+            const pt = toCanvas(c.x, c.y, 16);
+            const d = Math.hypot(px - pt.px, py - pt.py);
+            if (d < minDist) {
+              minDist = d;
+              closestIdx = idx;
+            }
+          });
+          if (closestIdx !== -1) {
+            selectContact(closestIdx);
+          }
+        } else if (activeTab === 3) {
+          const { gx, gy } = fromCanvas(px, py, 1.25);
+          let deg = Math.round((Math.atan2(gy, gx) * 180) / Math.PI);
+          if (deg < 0) deg += 360;
+          if (document.getElementById("s3SnapSpecial").checked) {
+            deg = Math.round(deg / 15) * 15;
+          }
+          s3State.angleDeg = deg;
+          s3Slider.value = deg;
+          render();
+        }
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (activeTab === 3) {
+          isDraggingStage3 = true;
+          canvas.setPointerCapture(e.pointerId);
+        }
+        handleCanvasPointer(e, true);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (activeTab === 3 && isDraggingStage3) {
+          handleCanvasPointer(e, false);
+        }
+      });
+
+      canvas.addEventListener("pointerup", () => {
+        isDraggingStage3 = false;
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      const copyBtn = document.getElementById("copySimLinkBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const temp = document.createElement("textarea");
+          temp.value = window.location.href;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          const orig = copyBtn.textContent;
+          copyBtn.textContent = "Link Copied!";
+          setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+        });
+      }
+
+      resizeCanvas();
+      selectContact(0);
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

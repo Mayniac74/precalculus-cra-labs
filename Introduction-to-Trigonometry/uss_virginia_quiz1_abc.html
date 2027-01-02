@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unit 4 Quiz 1 (Lessons 4.1–4.3): Forms A, B, and C</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.45in 0.55in;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #000000;
+    background-color: #e5e7eb;
+    margin: 0;
+    padding: 16px;
+  }
+
+  .print-toolbar {
+    width: 8.5in;
+    margin: 0 auto 14px auto;
+    background-color: #004d26;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border-bottom: 4px solid #f2a900;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    background-color: #00351a;
+    border-radius: 6px;
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .mode-tab {
+    background: transparent;
+    color: #d9ebe1;
+    border: none;
+    padding: 7px 14px;
+    font-weight: bold;
+    font-size: 10.5pt;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .mode-tab.active-student {
+    background-color: #ffffff;
+    color: #00351a;
+  }
+
+  .mode-tab.active-key {
+    background-color: #c00000;
+    color: #ffffff;
+  }
+
+  .print-btn {
+    background-color: #f2a900;
+    color: #00351a;
+    border: none;
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 10pt;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .print-btn:hover {
+    background-color: #e09c00;
+  }
+
+  .key-ans {
+    display: none;
+    color: #c00000;
+    font-weight: bold;
+  }
+
+  .key-block {
+    display: none;
+  }
+
+  body.show-key .key-ans {
+    display: inline;
+  }
+
+  body.show-key .key-block {
+    display: block;
+    color: #c00000;
+    font-weight: bold;
+    margin-top: 3pt;
+  }
+
+  .page-sheet {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto 18px auto;
+    background-color: #ffffff;
+    padding: 0.45in 0.55in;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .quiz-header {
+    border: 2pt solid #000000;
+    border-bottom: 3.5pt solid #000000;
+    padding: 8pt 12pt;
+    margin-bottom: 8pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .quiz-header h1 {
+    margin: 0;
+    font-size: 14pt;
+    font-weight: bold;
+  }
+
+  .quiz-header p {
+    margin: 2pt 0 0 0;
+    font-size: 9.5pt;
+    color: #222222;
+  }
+
+  .form-badge {
+    border: 2pt solid #000000;
+    padding: 4pt 12pt;
+    font-size: 12pt;
+    font-weight: bold;
+    background-color: #f0f0f0;
+    text-align: center;
+  }
+
+  .student-info {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8pt;
+    font-size: 10.5pt;
+  }
+
+  .student-info td {
+    padding: 2pt 6pt 2pt 0;
+    font-weight: bold;
+  }
+
+  h2 {
+    color: #000000;
+    font-size: 11pt;
+    border-bottom: 1.5pt solid #000000;
+    padding-bottom: 2pt;
+    margin-top: 6pt;
+    margin-bottom: 6pt;
+  }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  }
+
+  .frac {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.9em;
+    margin: 0 2px;
+  }
+
+  .frac > span {
+    display: block;
+    padding: 0 3px;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 1px solid #000000;
+  }
+
+  table.tri-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10pt;
+  }
+
+  table.tri-grid td {
+    width: 50%;
+    border: 1pt solid #000000;
+    padding: 6pt 8pt;
+    vertical-align: top;
+    height: 155pt;
+    text-align: center;
+  }
+
+  .tri-caption {
+    font-weight: bold;
+    font-size: 9.8pt;
+    text-align: left;
+    margin-bottom: 4pt;
+  }
+
+  table.conv-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10pt;
+  }
+
+  table.conv-grid td {
+    width: 50%;
+    border: 1pt solid #000000;
+    padding: 6pt 8pt;
+    vertical-align: top;
+    height: 86pt;
+    font-size: 9.8pt;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 10pt 0;
+    font-size: 9.5pt;
+  }
+
+  table.data-table th {
+    background-color: #e6e6e6;
+    color: #000000;
+    padding: 5pt 4pt;
+    border: 1pt solid #000000;
+    text-align: center;
+  }
+
+  table.data-table td {
+    border: 1pt solid #000000;
+    padding: 6pt 4pt;
+    text-align: center;
+    height: 28pt;
+  }
+
+  table.six-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10pt;
+    page-break-inside: avoid;
+  }
+
+  table.six-grid th {
+    background-color: #e6e6e6;
+    color: #000000;
+    font-size: 9.5pt;
+    text-align: left;
+    padding: 4pt 8pt;
+    border: 1pt solid #000000;
+  }
+
+  table.six-grid td {
+    border: 1pt solid #000000;
+    vertical-align: middle;
+    padding: 6pt 10pt;
+  }
+
+  .uc-cell-circle {
+    width: 32%;
+    text-align: center;
+  }
+
+  .trig-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24pt;
+    font-size: 10.2pt;
+  }
+
+  .trig-col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 13pt;
+  }
+
+  .write-box {
+    border: 1pt solid #000000;
+    height: 62pt;
+    margin: 4pt 0 8pt 0;
+    padding: 5pt 8pt;
+  }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 5pt;
+    border-top: 1pt solid #000000;
+    text-align: center;
+    font-size: 8.5pt;
+    color: #333333;
+  }
+
+  @media print {
+    body {
+      background-color: #ffffff;
+      padding: 0;
+    }
+    .print-toolbar {
+      display: none;
+    }
+    .page-sheet {
+      width: 100%;
+      min-height: 10.1in;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="print-toolbar">
+    <div class="mode-tabs" role="tablist">
+      <button type="button" id="tabStudentBtn" class="mode-tab active-student" onclick="setDocMode(false)">Student Forms (A, B &amp; C)</button>
+      <button type="button" id="tabKeyBtn" class="mode-tab" onclick="setDocMode(true)">Answer Key (Red Ink)</button>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- FORM A — PAGE 1 -->
+  <section class="page-sheet">
+    <div>
+      <div class="quiz-header">
+        <div>
+          <h1>Unit 4 Quiz 1: Radians, Unit Circle &amp; All 6 Trig Functions</h1>
+          <p>Pre-Calculus &bull; Covers Lessons 4.1&ndash;4.3 &bull; <strong>NO CALCULATOR PERMITTED</strong></p>
+        </div>
+        <div class="form-badge">FORM A</div>
+      </div>
+
+      <table class="student-info">
+        <tr>
+          <td style="width: 55%;">Name: <span class="key-ans">FORM A — ANSWER KEY</span></td>
+          <td style="width: 25%;">Date:</td>
+          <td style="width: 20%;">Block:</td>
+        </tr>
+      </table>
+
+      <h2>Part 1: Unit Circle Special Right Triangles (<span class="math"><i>r</i> = 1</span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;"><strong>1.</strong> Label the missing acute angle and all three exact side lengths on each Unit Circle (<span class="math"><i>r</i> = 1</span>) special right triangle:</p>
+
+      <table class="tri-grid">
+        <tr>
+          <td>
+            <div class="tri-caption">(a) <span class="math">30&deg;&ndash;60&deg;&ndash;90&deg;</span> Reference Triangle (<span class="math"><i>r</i> = 1</span>)</div>
+            <svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="25,105 175,105 175,20" fill="#f5f5f5" stroke="#000000" stroke-width="1.8" />
+              <rect x="163" y="93" width="12" height="12" fill="none" stroke="#000000" stroke-width="1.3" />
+              <text x="52" y="98" font-size="11" font-weight="bold" font-family="Calibri, Arial">30&deg;</text>
+              <text x="90" y="54" font-size="11" font-weight="bold" font-family="Times New Roman" font-style="italic">r = 1</text>
+            </svg>
+            <div class="key-block math" style="font-size: 9pt;">Top: 60&deg; &bull; Bottom: &radic;3/2 &bull; Right: 1/2</div>
+          </td>
+          <td>
+            <div class="tri-caption">(b) <span class="math">45&deg;&ndash;45&deg;&ndash;90&deg;</span> Reference Triangle (<span class="math"><i>r</i> = 1</span>)</div>
+            <svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="45,105 145,105 145,15" fill="#f5f5f5" stroke="#000000" stroke-width="1.8" />
+              <rect x="133" y="93" width="12" height="12" fill="none" stroke="#000000" stroke-width="1.3" />
+              <text x="64" y="98" font-size="11" font-weight="bold" font-family="Calibri, Arial">45&deg;</text>
+              <text x="74" y="54" font-size="11" font-weight="bold" font-family="Times New Roman" font-style="italic">r = 1</text>
+            </svg>
+            <div class="key-block math" style="font-size: 9pt;">Top: 45&deg; &bull; Bottom: &radic;2/2 &bull; Right: &radic;2/2</div>
+          </td>
+        </tr>
+      </table>
+
+      <h2>Part 2: Angle Conversions &amp; Arc Length (<span class="math"><i>s</i> = <i>r&theta;</i></span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;">Show your conversion setup or formula substitution in each box. Leave answers in exact simplified <span class="math">&pi;</span> form.</p>
+
+      <table class="conv-grid">
+        <tr>
+          <td><strong>2.</strong> Convert <span class="math">150&deg;</span> to exact radians:<div class="key-block math">150&deg; &middot; (&pi;/180&deg;) = 5&pi;/6 rad</div></td>
+          <td><strong>3.</strong> Convert <span class="math">&minus;<span class="frac"><span>7&pi;</span><span>4</span></span> rad</span> to degrees:<div class="key-block math">(&minus;7&pi;/4) &middot; (180&deg;/&pi;) = &minus;315&deg;</div></td>
+        </tr>
+        <tr>
+          <td><strong>4.</strong> Find a positive and a negative angle coterminal with <span class="math"><span class="frac"><span>2&pi;</span><span>3</span></span></span>:<div class="key-block math">Pos: 8&pi;/3 &nbsp;&bull;&nbsp; Neg: &minus;4&pi;/3</div></td>
+          <td><strong>5.</strong> Find the exact arc length <span class="math"><i>s</i></span> intercepted by a central angle of <span class="math"><span class="frac"><span>3&pi;</span><span>4</span></span> rad</span> on a circle of radius <span class="math"><i>r</i> = 8 cm</span>:<div class="key-block math">s = r&theta; = 8(3&pi;/4) = 6&pi; cm</div></td>
+        </tr>
+      </table>
+
+      <h2>Part 3: Quadrantal Angles (<span class="math"><i>r</i> = 1</span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;"><strong>6.</strong> Complete each row in simplest form. Write <strong>Undefined</strong> whenever dividing by <span class="math">0</span>.</p>
+
+      <table class="data-table">
+        <tr>
+          <th style="width: 14%;">Angle (<span class="math">&theta;</span>)</th>
+          <th style="width: 16%;"><span class="math">(<i>x</i>, <i>y</i>)</span></th>
+          <th style="width: 11%;"><span class="math">sin(&theta;)</span></th>
+          <th style="width: 11%;"><span class="math">cos(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">tan(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">csc(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">sec(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">cot(&theta;)</span></th>
+        </tr>
+        <tr><td class="math"><strong>&pi;/2</strong></td><td><span class="key-ans math">(0, 1)</span></td><td><span class="key-ans math">1</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">1</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">0</span></td></tr>
+        <tr><td class="math"><strong>&pi;</strong></td><td><span class="key-ans math">(&minus;1, 0)</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans math">&minus;1</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">&minus;1</span></td><td><span class="key-ans">Undefined</span></td></tr>
+      </table>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Unit 4 Quiz 1 &bull; Form A (Page 1 of 2)
+    </div>
+  </section>
+
+  <!-- FORM A — PAGE 2 -->
+  <section class="page-sheet">
+    <div>
+      <h2>Part 4: Reference Triangles &amp; Exact Values of All 6 Trigonometric Functions</h2>
+      <p style="margin: 0 0 8pt 0; font-size: 9.5pt;"><strong>Directions:</strong> Sketch the terminal ray and drop the reference triangle to the <strong><span class="math"><i>x</i></span>-axis</strong> (<span class="math"><i>r</i> = 1</span>). Label <span class="math">&theta;<sub>ref</sub></span> and all three signed sides, then find exact simplified values for all 6 functions (rationalize denominators).</p>
+
+      <table class="six-grid">
+        <tr>
+          <th style="width: 32%;">7. &nbsp; <span class="math">&theta; = <span class="frac"><span>5&pi;</span><span>6</span></span></span> &nbsp; (Quad: <span class="key-ans">II</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=&pi;/6; (&minus;&radic;3/2, 1/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(5&pi;/6) = <span class="key-ans">1/2</span></div>
+                <div class="math">cos(5&pi;/6) = <span class="key-ans">&minus;&radic;3/2</span></div>
+                <div class="math">tan(5&pi;/6) = <span class="key-ans">&minus;&radic;3/3</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(5&pi;/6) = <span class="key-ans">2</span></div>
+                <div class="math">sec(5&pi;/6) = <span class="key-ans">&minus;2&radic;3/3</span></div>
+                <div class="math">cot(5&pi;/6) = <span class="key-ans">&minus;&radic;3</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table class="six-grid">
+        <tr>
+          <th style="width: 32%;">8. &nbsp; <span class="math">&theta; = &minus;<span class="frac"><span>3&pi;</span><span>4</span></span></span> &nbsp; (Quad: <span class="key-ans">III</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=&pi;/4; (&minus;&radic;2/2, &minus;&radic;2/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(&minus;3&pi;/4) = <span class="key-ans">&minus;&radic;2/2</span></div>
+                <div class="math">cos(&minus;3&pi;/4) = <span class="key-ans">&minus;&radic;2/2</span></div>
+                <div class="math">tan(&minus;3&pi;/4) = <span class="key-ans">1</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(&minus;3&pi;/4) = <span class="key-ans">&minus;&radic;2</span></div>
+                <div class="math">sec(&minus;3&pi;/4) = <span class="key-ans">&minus;&radic;2</span></div>
+                <div class="math">cot(&minus;3&pi;/4) = <span class="key-ans">1</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table class="six-grid" style="margin-bottom: 10pt;">
+        <tr>
+          <th style="width: 32%;">9. &nbsp; <span class="math">&theta; = 300&deg;</span> &nbsp; (Quad: <span class="key-ans">IV</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=60&deg;; (1/2, &minus;&radic;3/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(300&deg;) = <span class="key-ans">&minus;&radic;3/2</span></div>
+                <div class="math">cos(300&deg;) = <span class="key-ans">1/2</span></div>
+                <div class="math">tan(300&deg;) = <span class="key-ans">&minus;&radic;3</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(300&deg;) = <span class="key-ans">&minus;2&radic;3/3</span></div>
+                <div class="math">sec(300&deg;) = <span class="key-ans">2</span></div>
+                <div class="math">cot(300&deg;) = <span class="key-ans">&minus;&radic;3/3</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <h2>Part 5: Error Analysis</h2>
+      <p style="margin: 3pt 0 2pt 0; font-size: 9.5pt;"><strong>10.</strong> A student evaluated <span class="math">cos(240&deg;) = <span class="frac"><span>1</span><span>2</span></span></span> by using a reference angle of <span class="math">60&deg;</span>. Explain the student's error and state the correct exact value:</p>
+      <div class="write-box" style="margin-bottom: 0;"><span class="key-ans">Error: 240&deg; is in Quadrant III where x &lt; 0, so cosine must be negative. Correct value: cos(240&deg;) = &minus;1/2.</span></div>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Unit 4 Quiz 1 &bull; Form A (Page 2 of 2)
+    </div>
+  </section>
+
+  <!-- FORM B — PAGE 1 -->
+  <section class="page-sheet">
+    <div>
+      <div class="quiz-header">
+        <div>
+          <h1>Unit 4 Quiz 1: Radians, Unit Circle &amp; All 6 Trig Functions</h1>
+          <p>Pre-Calculus &bull; Covers Lessons 4.1&ndash;4.3 &bull; <strong>NO CALCULATOR PERMITTED</strong></p>
+        </div>
+        <div class="form-badge">FORM B</div>
+      </div>
+
+      <table class="student-info">
+        <tr>
+          <td style="width: 55%;">Name: <span class="key-ans">FORM B — ANSWER KEY</span></td>
+          <td style="width: 25%;">Date:</td>
+          <td style="width: 20%;">Block:</td>
+        </tr>
+      </table>
+
+      <h2>Part 1: Unit Circle Special Right Triangles (<span class="math"><i>r</i> = 1</span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;"><strong>1.</strong> Label the missing acute angle and all three exact side lengths on each Unit Circle (<span class="math"><i>r</i> = 1</span>) special right triangle:</p>
+
+      <table class="tri-grid">
+        <tr>
+          <td>
+            <div class="tri-caption">(a) <span class="math">30&deg;&ndash;60&deg;&ndash;90&deg;</span> Reference Triangle (<span class="math"><i>r</i> = 1</span>)</div>
+            <svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="74,112 130,112 130,15" fill="#f5f5f5" stroke="#000000" stroke-width="1.8" />
+              <rect x="118" y="100" width="12" height="12" fill="none" stroke="#000000" stroke-width="1.3" />
+              <text x="84" y="105" font-size="11" font-weight="bold" font-family="Calibri, Arial">60&deg;</text>
+              <text x="68" y="60" font-size="11" font-weight="bold" font-family="Times New Roman" font-style="italic">r = 1</text>
+            </svg>
+            <div class="key-block math" style="font-size: 9pt;">Top: 30&deg; &bull; Bottom: 1/2 &bull; Right: &radic;3/2</div>
+          </td>
+          <td>
+            <div class="tri-caption">(b) <span class="math">45&deg;&ndash;45&deg;&ndash;90&deg;</span> Reference Triangle (<span class="math"><i>r</i> = 1</span>)</div>
+            <svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="45,105 145,105 145,15" fill="#f5f5f5" stroke="#000000" stroke-width="1.8" />
+              <rect x="133" y="93" width="12" height="12" fill="none" stroke="#000000" stroke-width="1.3" />
+              <text x="122" y="42" font-size="11" font-weight="bold" font-family="Calibri, Arial">45&deg;</text>
+              <text x="74" y="54" font-size="11" font-weight="bold" font-family="Times New Roman" font-style="italic">r = 1</text>
+            </svg>
+            <div class="key-block math" style="font-size: 9pt;">Bottom-Left: 45&deg; &bull; Bottom: &radic;2/2 &bull; Right: &radic;2/2</div>
+          </td>
+        </tr>
+      </table>
+
+      <h2>Part 2: Angle Conversions &amp; Arc Length (<span class="math"><i>s</i> = <i>r&theta;</i></span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;">Show your conversion setup or formula substitution in each box. Leave answers in exact simplified <span class="math">&pi;</span> form.</p>
+
+      <table class="conv-grid">
+        <tr>
+          <td><strong>2.</strong> Convert <span class="math">240&deg;</span> to exact radians:<div class="key-block math">240&deg; &middot; (&pi;/180&deg;) = 4&pi;/3 rad</div></td>
+          <td><strong>3.</strong> Convert <span class="math">&minus;<span class="frac"><span>5&pi;</span><span>6</span></span> rad</span> to degrees:<div class="key-block math">(&minus;5&pi;/6) &middot; (180&deg;/&pi;) = &minus;150&deg;</div></td>
+        </tr>
+        <tr>
+          <td><strong>4.</strong> Find a positive and a negative angle coterminal with <span class="math"><span class="frac"><span>3&pi;</span><span>4</span></span></span>:<div class="key-block math">Pos: 11&pi;/4 &nbsp;&bull;&nbsp; Neg: &minus;5&pi;/4</div></td>
+          <td><strong>5.</strong> Find the exact arc length <span class="math"><i>s</i></span> intercepted by a central angle of <span class="math"><span class="frac"><span>2&pi;</span><span>3</span></span> rad</span> on a circle of radius <span class="math"><i>r</i> = 9 cm</span>:<div class="key-block math">s = r&theta; = 9(2&pi;/3) = 6&pi; cm</div></td>
+        </tr>
+      </table>
+
+      <h2>Part 3: Quadrantal Angles (<span class="math"><i>r</i> = 1</span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;"><strong>6.</strong> Complete each row in simplest form. Write <strong>Undefined</strong> whenever dividing by <span class="math">0</span>.</p>
+
+      <table class="data-table">
+        <tr>
+          <th style="width: 14%;">Angle (<span class="math">&theta;</span>)</th>
+          <th style="width: 16%;"><span class="math">(<i>x</i>, <i>y</i>)</span></th>
+          <th style="width: 11%;"><span class="math">sin(&theta;)</span></th>
+          <th style="width: 11%;"><span class="math">cos(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">tan(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">csc(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">sec(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">cot(&theta;)</span></th>
+        </tr>
+        <tr><td class="math"><strong>3&pi;/2</strong></td><td><span class="key-ans math">(0, &minus;1)</span></td><td><span class="key-ans math">&minus;1</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">&minus;1</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">0</span></td></tr>
+        <tr><td class="math"><strong>0</strong></td><td><span class="key-ans math">(1, 0)</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans math">1</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">1</span></td><td><span class="key-ans">Undefined</span></td></tr>
+      </table>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Unit 4 Quiz 1 &bull; Form B (Page 1 of 2)
+    </div>
+  </section>
+
+  <!-- FORM B — PAGE 2 -->
+  <section class="page-sheet">
+    <div>
+      <h2>Part 4: Reference Triangles &amp; Exact Values of All 6 Trigonometric Functions</h2>
+      <p style="margin: 0 0 8pt 0; font-size: 9.5pt;"><strong>Directions:</strong> Sketch the terminal ray and drop the reference triangle to the <strong><span class="math"><i>x</i></span>-axis</strong> (<span class="math"><i>r</i> = 1</span>). Label <span class="math">&theta;<sub>ref</sub></span> and all three signed sides, then find exact simplified values for all 6 functions (rationalize denominators).</p>
+
+      <table class="six-grid">
+        <tr>
+          <th style="width: 32%;">7. &nbsp; <span class="math">&theta; = <span class="frac"><span>4&pi;</span><span>3</span></span></span> &nbsp; (Quad: <span class="key-ans">III</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=&pi;/3; (&minus;1/2, &minus;&radic;3/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(4&pi;/3) = <span class="key-ans">&minus;&radic;3/2</span></div>
+                <div class="math">cos(4&pi;/3) = <span class="key-ans">&minus;1/2</span></div>
+                <div class="math">tan(4&pi;/3) = <span class="key-ans">&radic;3</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(4&pi;/3) = <span class="key-ans">&minus;2&radic;3/3</span></div>
+                <div class="math">sec(4&pi;/3) = <span class="key-ans">&minus;2</span></div>
+                <div class="math">cot(4&pi;/3) = <span class="key-ans">&radic;3/3</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table class="six-grid">
+        <tr>
+          <th style="width: 32%;">8. &nbsp; <span class="math">&theta; = &minus;<span class="frac"><span>&pi;</span><span>4</span></span></span> &nbsp; (Quad: <span class="key-ans">IV</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=&pi;/4; (&radic;2/2, &minus;&radic;2/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(&minus;&pi;/4) = <span class="key-ans">&minus;&radic;2/2</span></div>
+                <div class="math">cos(&minus;&pi;/4) = <span class="key-ans">&radic;2/2</span></div>
+                <div class="math">tan(&minus;&pi;/4) = <span class="key-ans">&minus;1</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(&minus;&pi;/4) = <span class="key-ans">&minus;&radic;2</span></div>
+                <div class="math">sec(&minus;&pi;/4) = <span class="key-ans">&radic;2</span></div>
+                <div class="math">cot(&minus;&pi;/4) = <span class="key-ans">&minus;1</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table class="six-grid" style="margin-bottom: 10pt;">
+        <tr>
+          <th style="width: 32%;">9. &nbsp; <span class="math">&theta; = 150&deg;</span> &nbsp; (Quad: <span class="key-ans">II</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=30&deg;; (&minus;&radic;3/2, 1/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(150&deg;) = <span class="key-ans">1/2</span></div>
+                <div class="math">cos(150&deg;) = <span class="key-ans">&minus;&radic;3/2</span></div>
+                <div class="math">tan(150&deg;) = <span class="key-ans">&minus;&radic;3/3</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(150&deg;) = <span class="key-ans">2</span></div>
+                <div class="math">sec(150&deg;) = <span class="key-ans">&minus;2&radic;3/3</span></div>
+                <div class="math">cot(150&deg;) = <span class="key-ans">&minus;&radic;3</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <h2>Part 5: Error Analysis</h2>
+      <p style="margin: 3pt 0 2pt 0; font-size: 9.5pt;"><strong>10.</strong> A student evaluated <span class="math">sin(315&deg;) = <span class="frac"><span>&radic;2</span><span>2</span></span></span> by using a reference angle of <span class="math">45&deg;</span>. Explain the student's error and state the correct exact value:</p>
+      <div class="write-box" style="margin-bottom: 0;"><span class="key-ans">Error: 315&deg; is in Quadrant IV where y &lt; 0, so sine must be negative. Correct value: sin(315&deg;) = &minus;&radic;2/2.</span></div>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Unit 4 Quiz 1 &bull; Form B (Page 2 of 2)
+    </div>
+  </section>
+
+  <!-- FORM C — PAGE 1 -->
+  <section class="page-sheet">
+    <div>
+      <div class="quiz-header">
+        <div>
+          <h1>Unit 4 Quiz 1: Radians, Unit Circle &amp; All 6 Trig Functions</h1>
+          <p>Pre-Calculus &bull; Covers Lessons 4.1&ndash;4.3 &bull; <strong>NO CALCULATOR PERMITTED</strong></p>
+        </div>
+        <div class="form-badge">FORM C</div>
+      </div>
+
+      <table class="student-info">
+        <tr>
+          <td style="width: 55%;">Name: <span class="key-ans">FORM C — ANSWER KEY</span></td>
+          <td style="width: 25%;">Date:</td>
+          <td style="width: 20%;">Block:</td>
+        </tr>
+      </table>
+
+      <h2>Part 1: Unit Circle Special Right Triangles (<span class="math"><i>r</i> = 1</span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;"><strong>1.</strong> Label the missing acute angle and all three exact side lengths on each Unit Circle (<span class="math"><i>r</i> = 1</span>) special right triangle:</p>
+
+      <table class="tri-grid">
+        <tr>
+          <td>
+            <div class="tri-caption">(a) <span class="math">30&deg;&ndash;60&deg;&ndash;90&deg;</span> Reference Triangle (<span class="math"><i>r</i> = 1</span>)</div>
+            <svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="25,105 175,105 175,20" fill="#f5f5f5" stroke="#000000" stroke-width="1.8" />
+              <rect x="163" y="93" width="12" height="12" fill="none" stroke="#000000" stroke-width="1.3" />
+              <text x="152" y="45" font-size="11" font-weight="bold" font-family="Calibri, Arial">60&deg;</text>
+              <text x="90" y="54" font-size="11" font-weight="bold" font-family="Times New Roman" font-style="italic">r = 1</text>
+            </svg>
+            <div class="key-block math" style="font-size: 9pt;">Bottom-Left: 30&deg; &bull; Bottom: &radic;3/2 &bull; Right: 1/2</div>
+          </td>
+          <td>
+            <div class="tri-caption">(b) <span class="math">45&deg;&ndash;45&deg;&ndash;90&deg;</span> Reference Triangle (<span class="math"><i>r</i> = 1</span>)</div>
+            <svg width="210" height="125" viewBox="0 0 210 125" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="45,105 145,105 145,15" fill="#f5f5f5" stroke="#000000" stroke-width="1.8" />
+              <rect x="133" y="93" width="12" height="12" fill="none" stroke="#000000" stroke-width="1.3" />
+              <text x="64" y="98" font-size="11" font-weight="bold" font-family="Calibri, Arial">45&deg;</text>
+              <text x="74" y="54" font-size="11" font-weight="bold" font-family="Times New Roman" font-style="italic">r = 1</text>
+            </svg>
+            <div class="key-block math" style="font-size: 9pt;">Top: 45&deg; &bull; Bottom: &radic;2/2 &bull; Right: &radic;2/2</div>
+          </td>
+        </tr>
+      </table>
+
+      <h2>Part 2: Angle Conversions &amp; Arc Length (<span class="math"><i>s</i> = <i>r&theta;</i></span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;">Show your conversion setup or formula substitution in each box. Leave answers in exact simplified <span class="math">&pi;</span> form.</p>
+
+      <table class="conv-grid">
+        <tr>
+          <td><strong>2.</strong> Convert <span class="math">315&deg;</span> to exact radians:<div class="key-block math">315&deg; &middot; (&pi;/180&deg;) = 7&pi;/4 rad</div></td>
+          <td><strong>3.</strong> Convert <span class="math">&minus;<span class="frac"><span>4&pi;</span><span>3</span></span> rad</span> to degrees:<div class="key-block math">(&minus;4&pi;/3) &middot; (180&deg;/&pi;) = &minus;240&deg;</div></td>
+        </tr>
+        <tr>
+          <td><strong>4.</strong> Find a positive and a negative angle coterminal with <span class="math"><span class="frac"><span>5&pi;</span><span>6</span></span></span>:<div class="key-block math">Pos: 17&pi;/6 &nbsp;&bull;&nbsp; Neg: &minus;7&pi;/6</div></td>
+          <td><strong>5.</strong> Find the exact arc length <span class="math"><i>s</i></span> intercepted by a central angle of <span class="math"><span class="frac"><span>5&pi;</span><span>6</span></span> rad</span> on a circle of radius <span class="math"><i>r</i> = 12 cm</span>:<div class="key-block math">s = r&theta; = 12(5&pi;/6) = 10&pi; cm</div></td>
+        </tr>
+      </table>
+
+      <h2>Part 3: Quadrantal Angles (<span class="math"><i>r</i> = 1</span>)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;"><strong>6.</strong> Complete each row in simplest form. Write <strong>Undefined</strong> whenever dividing by <span class="math">0</span>.</p>
+
+      <table class="data-table">
+        <tr>
+          <th style="width: 14%;">Angle (<span class="math">&theta;</span>)</th>
+          <th style="width: 16%;"><span class="math">(<i>x</i>, <i>y</i>)</span></th>
+          <th style="width: 11%;"><span class="math">sin(&theta;)</span></th>
+          <th style="width: 11%;"><span class="math">cos(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">tan(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">csc(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">sec(&theta;)</span></th>
+          <th style="width: 12%;"><span class="math">cot(&theta;)</span></th>
+        </tr>
+        <tr><td class="math"><strong>&pi;</strong></td><td><span class="key-ans math">(&minus;1, 0)</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans math">&minus;1</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">&minus;1</span></td><td><span class="key-ans">Undefined</span></td></tr>
+        <tr><td class="math"><strong>&minus;&pi;/2</strong></td><td><span class="key-ans math">(0, &minus;1)</span></td><td><span class="key-ans math">&minus;1</span></td><td><span class="key-ans math">0</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">&minus;1</span></td><td><span class="key-ans">Undefined</span></td><td><span class="key-ans math">0</span></td></tr>
+      </table>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Unit 4 Quiz 1 &bull; Form C (Page 1 of 2)
+    </div>
+  </section>
+
+  <!-- FORM C — PAGE 2 -->
+  <section class="page-sheet">
+    <div>
+      <h2>Part 4: Reference Triangles &amp; Exact Values of All 6 Trigonometric Functions</h2>
+      <p style="margin: 0 0 8pt 0; font-size: 9.5pt;"><strong>Directions:</strong> Sketch the terminal ray and drop the reference triangle to the <strong><span class="math"><i>x</i></span>-axis</strong> (<span class="math"><i>r</i> = 1</span>). Label <span class="math">&theta;<sub>ref</sub></span> and all three signed sides, then find exact simplified values for all 6 functions (rationalize denominators).</p>
+
+      <table class="six-grid">
+        <tr>
+          <th style="width: 32%;">7. &nbsp; <span class="math">&theta; = <span class="frac"><span>2&pi;</span><span>3</span></span></span> &nbsp; (Quad: <span class="key-ans">II</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=&pi;/3; (&minus;1/2, &radic;3/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(2&pi;/3) = <span class="key-ans">&radic;3/2</span></div>
+                <div class="math">cos(2&pi;/3) = <span class="key-ans">&minus;1/2</span></div>
+                <div class="math">tan(2&pi;/3) = <span class="key-ans">&minus;&radic;3</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(2&pi;/3) = <span class="key-ans">2&radic;3/3</span></div>
+                <div class="math">sec(2&pi;/3) = <span class="key-ans">&minus;2</span></div>
+                <div class="math">cot(2&pi;/3) = <span class="key-ans">&minus;&radic;3/3</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table class="six-grid">
+        <tr>
+          <th style="width: 32%;">8. &nbsp; <span class="math">&theta; = &minus;<span class="frac"><span>5&pi;</span><span>6</span></span></span> &nbsp; (Quad: <span class="key-ans">III</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=&pi;/6; (&minus;&radic;3/2, &minus;1/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(&minus;5&pi;/6) = <span class="key-ans">&minus;1/2</span></div>
+                <div class="math">cos(&minus;5&pi;/6) = <span class="key-ans">&minus;&radic;3/2</span></div>
+                <div class="math">tan(&minus;5&pi;/6) = <span class="key-ans">&radic;3/3</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(&minus;5&pi;/6) = <span class="key-ans">&minus;2</span></div>
+                <div class="math">sec(&minus;5&pi;/6) = <span class="key-ans">&minus;2&radic;3/3</span></div>
+                <div class="math">cot(&minus;5&pi;/6) = <span class="key-ans">&radic;3</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table class="six-grid" style="margin-bottom: 10pt;">
+        <tr>
+          <th style="width: 32%;">9. &nbsp; <span class="math">&theta; = 315&deg;</span> &nbsp; (Quad: <span class="key-ans">IV</span><span style="display:inline-block; width: 20pt;"></span>)</th>
+          <th style="width: 68%;">Exact Values of All 6 Trigonometric Functions</th>
+        </tr>
+        <tr>
+          <td class="uc-cell-circle" style="height: 138pt;">
+            <svg width="125" height="125" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="#000000" stroke-width="0.025" />
+              <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="#000000" stroke-width="0.025" />
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#000000" stroke-width="0.03" />
+              <text x="1.06" y="-0.06" font-size="0.18" font-family="Arial">1</text>
+              <text x="-1.24" y="-0.06" font-size="0.18" font-family="Arial">-1</text>
+              <text x="0.06" y="-1.08" font-size="0.18" font-family="Arial">1</text>
+              <text x="0.06" y="1.22" font-size="0.18" font-family="Arial">-1</text>
+              <text x="1.25" y="0.22" font-size="0.18" font-style="italic" font-family="Times New Roman">x</text>
+              <text x="-0.18" y="-1.24" font-size="0.18" font-style="italic" font-family="Times New Roman">y</text>
+            </svg>
+            <div class="key-block math" style="font-size: 8.5pt;">&theta;<sub>ref</sub>=45&deg;; (&radic;2/2, &minus;&radic;2/2)</div>
+          </td>
+          <td>
+            <div class="trig-two-col">
+              <div class="trig-col-stack">
+                <div class="math">sin(315&deg;) = <span class="key-ans">&minus;&radic;2/2</span></div>
+                <div class="math">cos(315&deg;) = <span class="key-ans">&radic;2/2</span></div>
+                <div class="math">tan(315&deg;) = <span class="key-ans">&minus;1</span></div>
+              </div>
+              <div class="trig-col-stack">
+                <div class="math">csc(315&deg;) = <span class="key-ans">&minus;&radic;2</span></div>
+                <div class="math">sec(315&deg;) = <span class="key-ans">&radic;2</span></div>
+                <div class="math">cot(315&deg;) = <span class="key-ans">&minus;1</span></div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <h2>Part 5: Error Analysis</h2>
+      <p style="margin: 3pt 0 2pt 0; font-size: 9.5pt;"><strong>10.</strong> A student evaluated <span class="math">tan(120&deg;) = &radic;3</span> by using a reference angle of <span class="math">60&deg;</span>. Explain the student's error and state the correct exact value:</p>
+      <div class="write-box" style="margin-bottom: 0;"><span class="key-ans">Error: 120&deg; is in Quadrant II where x &lt; 0 and y &gt; 0, so tangent is negative. Correct value: tan(120&deg;) = &minus;&radic;3.</span></div>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Unit 4 Quiz 1 &bull; Form C (Page 2 of 2)
+    </div>
+  </section>
+
+  <script>
+    function setDocMode(showKey) {
+      document.body.classList.toggle("show-key", showKey);
+      document.getElementById("tabStudentBtn").classList.toggle("active-student", !showKey);
+      document.getElementById("tabKeyBtn").classList.toggle("active-key", showKey);
+    }
+  </script>
+
+</body>
+</html>

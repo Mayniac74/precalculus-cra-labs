@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Operation Navigation (Lesson 4.2): Radians &amp; Arc Length Worksheet</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.45in 0.55in;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #000000;
+    background-color: #e5e7eb;
+    margin: 0;
+    padding: 16px;
+  }
+
+  /* Screen-only helper bar (automatically hidden when printing or saving to PDF) */
+  .print-toolbar {
+    width: 8.5in;
+    margin: 0 auto 14px auto;
+    background-color: #004d26;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border-bottom: 4px solid #f2a900;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    background-color: #00351a;
+    border-radius: 6px;
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .mode-tab {
+    background: transparent;
+    color: #d9ebe1;
+    border: none;
+    padding: 7px 14px;
+    font-weight: bold;
+    font-size: 10.5pt;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .mode-tab.active-student {
+    background-color: #ffffff;
+    color: #00351a;
+  }
+
+  .mode-tab.active-key {
+    background-color: #c00000;
+    color: #ffffff;
+  }
+
+  .print-btn {
+    background-color: #f2a900;
+    color: #00351a;
+    border: none;
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 10pt;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .print-btn:hover {
+    background-color: #e09c00;
+  }
+
+  .key-ans {
+    display: none;
+    color: #c00000;
+    font-weight: bold;
+  }
+
+  .key-block {
+    display: none;
+  }
+
+  body.show-key .key-ans {
+    display: inline;
+  }
+
+  body.show-key .key-block {
+    display: block;
+    color: #c00000;
+    font-weight: bold;
+    margin-top: 3pt;
+  }
+
+  /* Standard US Letter Page Sheet (8.5in x 11in) */
+  .page-sheet {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto 18px auto;
+    background-color: #ffffff;
+    padding: 0.45in 0.55in;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .header-banner {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 8pt 12pt;
+    border: 2pt solid #000000;
+    border-bottom: 3.5pt solid #000000;
+    margin-bottom: 8pt;
+  }
+
+  .header-banner h1 {
+    margin: 0;
+    font-size: 14.5pt;
+    font-weight: bold;
+  }
+
+  .header-banner p {
+    margin: 2pt 0 0 0;
+    font-size: 9.5pt;
+    color: #222222;
+  }
+
+  .student-info {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8pt;
+    font-size: 10.5pt;
+  }
+
+  .student-info td {
+    padding: 2pt 6pt 2pt 0;
+    font-weight: bold;
+  }
+
+  .briefing-box {
+    background-color: #f4f4f4;
+    border: 1pt solid #000000;
+    border-left: 4pt solid #000000;
+    padding: 6pt 10pt;
+    margin-bottom: 10pt;
+    font-size: 9.8pt;
+  }
+
+  .def-box {
+    background-color: #fafafa;
+    border: 1.5pt solid #000000;
+    padding: 6pt 10pt;
+    margin: 6pt 0 10pt 0;
+    font-size: 10pt;
+  }
+
+  h2 {
+    color: #000000;
+    font-size: 12pt;
+    border-bottom: 1.8pt solid #000000;
+    padding-bottom: 2pt;
+    margin-top: 4pt;
+    margin-bottom: 6pt;
+  }
+
+  h3 {
+    color: #000000;
+    font-size: 10.5pt;
+    margin-top: 8pt;
+    margin-bottom: 3pt;
+  }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  }
+
+  .frac {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.9em;
+    margin: 0 2px;
+  }
+
+  .frac > span {
+    display: block;
+    padding: 0 3px;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 1px solid #000000;
+  }
+
+  .write-box {
+    border: 1pt solid #000000;
+    height: 62pt;
+    margin: 4pt 0 8pt 0;
+    padding: 6pt 8pt;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 10pt 0;
+    font-size: 9.5pt;
+  }
+
+  table.data-table th {
+    background-color: #e6e6e6;
+    color: #000000;
+    padding: 5pt 4pt;
+    border: 1pt solid #000000;
+    text-align: center;
+  }
+
+  table.data-table td {
+    border: 1pt solid #000000;
+    padding: 6pt 4pt;
+    text-align: center;
+    height: 30pt;
+  }
+
+  table.conv-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 12pt 0;
+    page-break-inside: avoid;
+  }
+
+  table.conv-grid td {
+    border: 1pt solid #000000;
+    width: 33.3%;
+    height: 112pt;
+    vertical-align: top;
+    padding: 7pt 8pt;
+    font-size: 10pt;
+  }
+
+  .exit-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6pt;
+    page-break-inside: avoid;
+  }
+
+  .exit-grid th {
+    background-color: #e6e6e6;
+    color: #000000;
+    font-size: 9.5pt;
+    text-align: left;
+    padding: 4pt 8pt;
+    border: 1pt solid #000000;
+  }
+
+  .exit-grid td {
+    border: 1pt solid #000000;
+    vertical-align: middle;
+    padding: 8pt 10pt;
+  }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 5pt;
+    border-top: 1pt solid #000000;
+    text-align: center;
+    font-size: 8.5pt;
+    color: #333333;
+  }
+
+  @media print {
+    body {
+      background-color: #ffffff;
+      padding: 0;
+    }
+    .print-toolbar {
+      display: none;
+    }
+    .page-sheet {
+      width: 100%;
+      min-height: 10.1in;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Screen-Only Mode Tabs & Print / PDF Helper Bar -->
+  <div class="print-toolbar">
+    <div class="mode-tabs" role="tablist">
+      <button type="button" id="tabStudentBtn" class="mode-tab active-student" onclick="setDocMode(false)">Student Worksheet</button>
+      <button type="button" id="tabKeyBtn" class="mode-tab" onclick="setDocMode(true)">Answer Key (Red Ink)</button>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 1: BRIEFING + PART 1 CONCRETE WIKKI STIX LAB         -->
+  <!-- ========================================================= -->
+  <section class="page-sheet">
+    <div>
+      <div class="header-banner">
+        <h1>Operation Navigation (Lesson 4.2): Radians, Arc Length &amp; Rotational Motion</h1>
+        <p>Unit 4: Introduction to Trigonometry &bull; Concrete Wikki Stix Exploration, Circle Partitions &amp; Engineering Applications</p>
+      </div>
+
+      <table class="student-info">
+        <tr>
+          <td style="width: 62%;">Name: <span class="key-ans">TEACHER ANSWER KEY</span></td>
+          <td style="width: 38%;">Date:</td>
+        </tr>
+      </table>
+
+      <div class="briefing-box">
+        <strong>Mission Briefing:</strong> In Lesson 4.1 aboard <strong>USS <em>Virginia</em> (SSN-774)</strong>, you measured sweep angles in degrees (0&deg; to 360&deg;). Degrees are an arbitrary human invention&mdash;there is no geometric reason a circle has 360 parts. When submarines calculate patrol distances along curved arcs (<span class="math"><i>s</i> = <i>r&theta;</i></span>) or propeller blade-tip speeds to prevent noisy cavitation (<span class="math"><i>v</i> = <i>r&omega;</i></span>), degrees require clumsy conversion factors. Today you will construct <strong>radians</strong>&mdash;nature's own angle unit built directly from the radius of a circle.
+      </div>
+
+      <h2>Part 1: Concrete Lab &mdash; Wrapping the Radius with Wikki Stix</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.8pt;"><strong>Materials per Pair:</strong> 1 USS <em>Virginia</em> Sonar Range Ring template (different groups have different circle radii!), 7&ndash;8 Wikki Stix, ruler, and straightedge.</p>
+
+      <h3>Step 1: Cut Your Custom "Radius Stick"</h3>
+      <p style="margin: 0 0 6pt 0;">Measure your assigned sonar ring's radius <span class="math"><i>r</i></span> from USS <em>Virginia</em> at <span class="math">(0, 0)</span> out to the circle's edge along the 0&deg; (Due East) ray, then cut 7 Wikki Stix to that exact length <span class="math"><i>r</i></span>:</p>
+      <p style="margin: 4pt 0 8pt 12pt; font-weight: bold;">Assigned Circle Radius (<span class="math"><i>r</i></span>) = <span class="key-ans">Alpha: 4.0 cm &bull; Bravo: 5.0 cm &bull; Charlie: 6.0 cm &bull; Delta: 7.0 cm</span></p>
+
+      <h3>Step 2: Construct 1 Radian</h3>
+      <p style="margin: 0 0 4pt 0;">Place one end of your first radius-length stick at <span class="math">(<i>r</i>, 0)</span> on the circle's perimeter, press it smoothly along the curved circumference <strong>counterclockwise</strong>, mark where it ends, and draw a straight ray from <span class="math">(0, 0)</span> through that endpoint.</p>
+
+      <div class="def-box">
+        <strong>Definition of a Radian:</strong> The central angle formed when the intercepted arc length <span class="math"><i>s</i></span> equals one radius (<span class="math"><i>s</i> = <i>r</i></span>) measures exactly <strong>1 radian</strong> (<span class="math">&theta; = <span class="frac"><span><i>s</i></span><span><i>r</i></span></span> = 1</span>).
+      </div>
+
+      <h3>Step 3: Wrap the Entire Range Ring</h3>
+      <p style="margin: 0 0 2pt 0;"><strong>1.</strong> Where does the end of <strong>3 radius-length sticks</strong> land relative to the due-West (180&deg;) axis? Describe any leftover gap:</p>
+      <div class="write-box"><span class="key-ans">3 radius sticks stop just short of the 180&deg; due-West axis, leaving a small leftover gap of about 0.1416 radii (&pi; &minus; 3 &approx; 0.1416 rad).</span></div>
+
+      <p style="margin: 4pt 0 4pt 0;"><strong>2.</strong> How many full radius-length sticks fit around the <strong>entire</strong> circle, and roughly what fraction of an extra stick closes the loop?</p>
+      <p style="margin: 4pt 0 10pt 12pt; font-weight: bold;">Total radius-lengths around one full circle &approx; <span class="key-ans">6.28 sticks</span> <span style="display: inline-block; width: 45pt;"></span> (Exact value: <span class="key-ans math">2&pi; radians</span>)</p>
+
+      <h3>Step 4: Compare Across Different Circle Sizes</h3>
+      <p style="margin: 0 0 2pt 0;">Compare your circle with a neighboring pair whose range ring has a <strong>different</strong> radius <span class="math"><i>r</i></span>. Did your group and the other group have the same length Wikki Stix? Why is your <strong>1 radian</strong> angle opening and your total number of radians in a full circle still identical?</p>
+      <div class="write-box"><span class="key-ans">Groups with a larger radius r had longer Wikki Stix, yet the 1-radian angle opening and total 2&pi; radians in a full circle are identical because &theta; = s/r cancels out the radius scaling factor.</span></div>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Pre-Calculus CRA Unit Circle Lab &bull; Page 1 of 4
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 2: PART 2 REPRESENTATIONAL — CIRCLE PARTITIONS       -->
+  <!-- ========================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2>Part 2: Representational &mdash; Arc Length &amp; Special Circle Partitions (Tabs 1 &amp; 2)</h2>
+      <p style="margin: 0 0 10pt 0; font-size: 9.8pt;"><strong>Directions:</strong> Open the <strong>Lesson 4.2 Radian &amp; Arc Length Lab</strong> (Tabs 1 &amp; 2). Because 1 radian intercepts an arc of length <span class="math"><i>r</i></span>, an angle of <span class="math">&theta;</span> radians intercepts an arc of length <span class="math"><i>s</i> = <i>r&theta;</i></span> (where <span class="math">&theta;</span> must be in radians). Complete the partition table below using fraction sense:</p>
+
+      <table class="data-table">
+        <tr>
+          <th style="width: 18%;">Fraction of<br>Semicircle (<span class="math">&pi;</span>)</th>
+          <th style="width: 18%;">Exact Radian<br>Measure (<span class="math">&theta;</span>)</th>
+          <th style="width: 16%;">Equivalent<br>Degrees</th>
+          <th style="width: 24%;">Arc Length on <span class="math"><i>r</i> = 1</span><br>Unit Circle (<span class="math"><i>s</i> = 1&middot;&theta;</span>)</th>
+          <th style="width: 24%;">Arc Length on <span class="math"><i>r</i> = 6 nm</span><br>Patrol Ring (<span class="math"><i>s</i> = 6&theta;</span>)</th>
+        </tr>
+        <tr>
+          <td class="math">1/2 of &pi;</td>
+          <td class="math">&pi;/2</td>
+          <td>90&deg;</td>
+          <td class="math">&pi;/2 units</td>
+          <td class="math">3&pi; &approx; 9.42 nm</td>
+        </tr>
+        <tr>
+          <td class="math">1/3 of &pi;</td>
+          <td><span class="key-ans math">&pi;/3</span></td>
+          <td><span class="key-ans">60&deg;</span></td>
+          <td><span class="key-ans math">&pi;/3 units</span></td>
+          <td><span class="key-ans math">2&pi; &approx; 6.28 nm</span></td>
+        </tr>
+        <tr>
+          <td class="math">1/4 of &pi;</td>
+          <td><span class="key-ans math">&pi;/4</span></td>
+          <td><span class="key-ans">45&deg;</span></td>
+          <td><span class="key-ans math">&pi;/4 units</span></td>
+          <td><span class="key-ans math">3&pi;/2 &approx; 4.71 nm</span></td>
+        </tr>
+        <tr>
+          <td class="math">1/6 of &pi;</td>
+          <td><span class="key-ans math">&pi;/6</span></td>
+          <td><span class="key-ans">30&deg;</span></td>
+          <td><span class="key-ans math">&pi;/6 units</span></td>
+          <td><span class="key-ans math">&pi; &approx; 3.14 nm</span></td>
+        </tr>
+        <tr>
+          <td class="math">2/3 of &pi;</td>
+          <td><span class="key-ans math">2&pi;/3</span></td>
+          <td><span class="key-ans">120&deg;</span></td>
+          <td><span class="key-ans math">2&pi;/3 units</span></td>
+          <td><span class="key-ans math">4&pi; &approx; 12.57 nm</span></td>
+        </tr>
+        <tr>
+          <td class="math">3/4 of &pi;</td>
+          <td><span class="key-ans math">3&pi;/4</span></td>
+          <td><span class="key-ans">135&deg;</span></td>
+          <td><span class="key-ans math">3&pi;/4 units</span></td>
+          <td><span class="key-ans math">9&pi;/2 &approx; 14.14 nm</span></td>
+        </tr>
+        <tr>
+          <td class="math">5/6 of &pi;</td>
+          <td><span class="key-ans math">5&pi;/6</span></td>
+          <td><span class="key-ans">150&deg;</span></td>
+          <td><span class="key-ans math">5&pi;/6 units</span></td>
+          <td><span class="key-ans math">5&pi; &approx; 15.71 nm</span></td>
+        </tr>
+      </table>
+
+      <h3 style="margin-top: 14pt;">Unit Circle Connection (<span class="math"><i>r</i> = 1</span>)</h3>
+      <p style="margin: 0 0 3pt 0;"><strong>1.</strong> Look at the fourth column of your table above. When a circle is normalized to <strong><span class="math"><i>r</i> = 1</span></strong>, what is the relationship between the radian measure of a central angle <span class="math">&theta;</span> and the length of the intercepted arc <span class="math"><i>s</i></span>?</p>
+      <div class="write-box" style="height: 82pt;"><span class="key-ans">When r = 1, s = 1&middot;&theta; = &theta;, meaning the arc length s is numerically identical to the radian measure &theta; of the central angle.</span></div>
+
+      <p style="margin: 8pt 0 3pt 0;"><strong>2.</strong> Why is a half-turn (<span class="math">180&deg;</span>) equal to <span class="math">&pi; radians</span> on <em>every</em> circle regardless of its radius <span class="math"><i>r</i></span>?</p>
+      <div class="write-box" style="height: 82pt;"><span class="key-ans">A semicircle has arc length s = (1/2)(2&pi;r) = &pi;r, so &theta; = s/r = (&pi;r)/r = &pi; radians for every circle regardless of radius r.</span></div>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Pre-Calculus CRA Unit Circle Lab &bull; Page 2 of 4
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 3: PART 3 ABSTRACT — ENGINEERING & DEG -> RAD        -->
+  <!-- ========================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2>Part 3: Abstract &mdash; Engineering Applications &amp; Conversions (Tab 3)</h2>
+
+      <p style="margin: 4pt 0 2pt 0;"><strong>1. Photonics Mast Horizon Sweep (<span class="math"><i>s</i> = <i>r&theta;</i></span>):</strong> USS <em>Virginia</em>'s photonics mast is set to a horizontal field-of-view of <span class="math">&theta; = 0.28 radians</span>. If a surface contact is at range <span class="math"><i>r</i> = 5,000 yards</span>, calculate the visible horizon width <span class="math"><i>s</i></span> across the monitor (show your setup and verify on Tab 3):</p>
+      <div class="write-box" style="height: 92pt;"><span class="key-ans math">s = r&theta; = (5,000 yd)(0.28 rad) = 1,400 yards</span></div>
+
+      <p style="margin: 8pt 0 2pt 0;"><strong>2. Stealth Propulsion &amp; Cavitation (<span class="math"><i>v</i> = <i>r&omega;</i></span>):</strong> A submarine propeller blade has radius <span class="math"><i>r</i> = 2.5 meters</span> and rotates at an angular speed of <span class="math">&omega; = 12 radians per second</span>. Calculate the linear blade-tip speed <span class="math"><i>v</i> = <i>r&omega;</i></span> (in m/s), and explain why plugging <span class="math">&omega;</span> in <strong>degrees per second</strong> (<span class="math">687.5&deg;/sec</span>) into <span class="math"><i>v</i> = <i>r&omega;</i></span> would give a physically wrong speed:</p>
+      <div class="write-box" style="height: 112pt;"><span class="key-ans math">v = r&omega; = (2.5 m)(12 rad/s) = 30 m/s.<br>Plugging in 687.5&deg;/s would yield (2.5)(687.5) = 1,718.8 m/s (over Mach 5!), which is physically absurd because degrees are arbitrary units rather than dimensionless radius-ratios.</span></div>
+
+      <h3 style="margin-top: 12pt;">Formal Degree&ndash;Radian Conversion Bridge</h3>
+      <p style="margin: 0 0 6pt 0; font-size: 9.8pt;">Since <span class="math">&pi; radians = 180&deg;</span>, multiplying by <span class="math"><span class="frac"><span>&pi; rad</span><span>180&deg;</span></span></span> or <span class="math"><span class="frac"><span>180&deg;</span><span>&pi; rad</span></span></span> multiplies by 1. Show your factoring and common-factor cancellation in each box below:</p>
+
+      <p style="margin: 4pt 0 4pt 0;"><strong>3. Convert each degree measure to exact radians (in simplest <span class="math">&pi;</span>-fraction form):</strong></p>
+      <table class="conv-grid">
+        <tr>
+          <td>
+            <strong>(a) <span class="math">135&deg;</span></strong>
+            <div class="key-block math" style="margin-top: 10pt;">135&deg; &middot; (&pi; rad / 180&deg;)<br>= (3 &middot; 45&deg; &middot; &pi;) / (4 &middot; 45&deg;)<br>= 3&pi;/4 rad</div>
+          </td>
+          <td>
+            <strong>(b) <span class="math">&minus;150&deg;</span></strong>
+            <div class="key-block math" style="margin-top: 10pt;">&minus;150&deg; &middot; (&pi; rad / 180&deg;)<br>= (&minus;5 &middot; 30&deg; &middot; &pi;) / (6 &middot; 30&deg;)<br>= &minus;5&pi;/6 rad</div>
+          </td>
+          <td>
+            <strong>(c) <span class="math">330&deg;</span></strong>
+            <div class="key-block math" style="margin-top: 10pt;">330&deg; &middot; (&pi; rad / 180&deg;)<br>= (11 &middot; 30&deg; &middot; &pi;) / (6 &middot; 30&deg;)<br>= 11&pi;/6 rad</div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Pre-Calculus CRA Unit Circle Lab &bull; Page 3 of 4
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 4: RAD -> DEG CONVERSIONS + EXIT CHECK               -->
+  <!-- ========================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2>Part 3 (Continued) &amp; Lesson 4.2 Exit Check</h2>
+
+      <p style="margin: 4pt 0 4pt 0;"><strong>4. Convert each radian measure to degrees (show your factoring and common-factor cancellation):</strong></p>
+      <table class="conv-grid" style="margin-bottom: 16pt;">
+        <tr>
+          <td style="height: 125pt;">
+            <strong>(a) <span class="math"><span class="frac"><span>4&pi;</span><span>3</span></span> rad</span></strong>
+            <div class="key-block math" style="margin-top: 10pt;">(4&pi; rad / 3) &middot; (180&deg; / &pi; rad)<br>= 4 &middot; 60&deg;<br>= 240&deg;</div>
+          </td>
+          <td style="height: 125pt;">
+            <strong>(b) <span class="math">&minus;<span class="frac"><span>11&pi;</span><span>6</span></span> rad</span></strong>
+            <div class="key-block math" style="margin-top: 10pt;">(&minus;11&pi; rad / 6) &middot; (180&deg; / &pi; rad)<br>= &minus;11 &middot; 30&deg;<br>= &minus;330&deg;</div>
+          </td>
+          <td style="height: 125pt;">
+            <strong>(c) <span class="math">2.5 rad</span></strong> <span style="font-size: 8.8pt;">(round to tenths)</span>
+            <div class="key-block math" style="margin-top: 10pt;">2.5 rad &middot; (180&deg; / &pi; rad)<br>= 450&deg; / &pi;<br>&approx; 143.2&deg;</div>
+          </td>
+        </tr>
+      </table>
+
+      <h2 style="margin-top: 16pt;">Lesson 4.2 Exit Check</h2>
+      <p style="margin: 0 0 8pt 0; font-size: 10pt;">USS <em>Virginia</em> patrols a circular arc of length <span class="math"><i>s</i> = 10 nm</span> around a buoy at a constant standoff radius of <span class="math"><i>r</i> = 4 nm</span>. Find the central angle <span class="math">&theta;</span> swept by the submarine in <strong>radians</strong> and convert it to <strong>degrees</strong> (round to the nearest tenth). Verify your solution on Tab 3 (Task 5).</p>
+
+      <table class="exit-grid">
+        <tr>
+          <th style="width: 34%;">Sonar Patrol Sector Diagram</th>
+          <th style="width: 66%;">Central Angle Calculations (Radians &amp; Degrees)</th>
+        </tr>
+        <tr>
+          <td style="text-align: center; height: 210pt;">
+            <svg width="175" height="175" viewBox="-1.45 -1.45 2.9 2.9" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="0" cy="0" r="1" fill="none" stroke="#888888" stroke-width="0.02" stroke-dasharray="0.07,0.05" />
+              <path d="M 0 0 L 1 0 A 1 1 0 0 0 -0.801 -0.598 Z" fill="#eaeaea" stroke="#000000" stroke-width="0.03" />
+              <path d="M 1 0 A 1 1 0 0 0 -0.801 -0.598" fill="none" stroke="#000000" stroke-width="0.065" />
+              <circle cx="0" cy="0" r="0.05" fill="#000000" />
+              <text x="0.48" y="0.22" font-size="0.18" font-weight="bold" font-family="Calibri, Arial">r = 4 nm</text>
+              <text x="-0.05" y="-1.12" font-size="0.18" font-weight="bold" font-family="Calibri, Arial">s = 10 nm</text>
+              <text x="0.08" y="-0.18" font-size="0.20" font-style="italic" font-family="Times New Roman">&theta;</text>
+            </svg>
+          </td>
+          <td style="vertical-align: top; padding-top: 12pt;">
+            <div style="margin-bottom: 65pt; font-size: 10.5pt;">
+              <strong>1. Central Angle in Radians (<span class="math">&theta; = <span class="frac"><span><i>s</i></span><span><i>r</i></span></span></span>):</strong>
+              <div class="key-block math" style="margin-top: 8pt;">&theta; = 10 nm / 4 nm = 5/2 = 2.5 radians</div>
+            </div>
+            <div style="font-size: 10.5pt;">
+              <strong>2. Convert to Degrees:</strong>
+              <div class="key-block math" style="margin-top: 8pt;">2.5 rad &middot; (180&deg; / &pi; rad) = 450&deg; / &pi; &approx; 143.2&deg;</div>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Pre-Calculus CRA Unit Circle Lab &bull; Page 4 of 4
+    </div>
+  </section>
+
+  <script>
+    function setDocMode(showKey) {
+      document.body.classList.toggle("show-key", showKey);
+      document.getElementById("tabStudentBtn").classList.toggle("active-student", !showKey);
+      document.getElementById("tabKeyBtn").classList.toggle("active-key", showKey);
+    }
+  </script>
+
+</body>
+</html>

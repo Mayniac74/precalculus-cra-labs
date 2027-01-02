@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Operation Navigation (Lesson 4.2): Independent Practice</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.45in 0.55in;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+    color: #000000;
+    background-color: #e5e7eb;
+    margin: 0;
+    padding: 16px;
+  }
+
+  .print-toolbar {
+    width: 8.5in;
+    margin: 0 auto 14px auto;
+    background-color: #004d26;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border-bottom: 4px solid #f2a900;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mode-tabs {
+    display: inline-flex;
+    background-color: #00351a;
+    border-radius: 6px;
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .mode-tab {
+    background: transparent;
+    color: #d9ebe1;
+    border: none;
+    padding: 7px 14px;
+    font-weight: bold;
+    font-size: 10.5pt;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .mode-tab.active-student {
+    background-color: #ffffff;
+    color: #00351a;
+  }
+
+  .mode-tab.active-key {
+    background-color: #c00000;
+    color: #ffffff;
+  }
+
+  .print-btn {
+    background-color: #f2a900;
+    color: #00351a;
+    border: none;
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 10pt;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .print-btn:hover {
+    background-color: #e09c00;
+  }
+
+  .key-ans {
+    display: none;
+    color: #c00000;
+    font-weight: bold;
+  }
+
+  .key-block {
+    display: none;
+  }
+
+  body.show-key .key-ans {
+    display: inline;
+  }
+
+  body.show-key .key-block {
+    display: block;
+    color: #c00000;
+    font-weight: bold;
+    margin-top: 3pt;
+  }
+
+  .page-sheet {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto 18px auto;
+    background-color: #ffffff;
+    padding: 0.45in 0.55in;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page-sheet:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .header-banner {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 8pt 12pt;
+    border: 2pt solid #000000;
+    border-bottom: 3.5pt solid #000000;
+    margin-bottom: 8pt;
+  }
+
+  .header-banner h1 {
+    margin: 0;
+    font-size: 14pt;
+    font-weight: bold;
+  }
+
+  .header-banner p {
+    margin: 2pt 0 0 0;
+    font-size: 9.5pt;
+    color: #222222;
+  }
+
+  .student-info {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8pt;
+    font-size: 10.5pt;
+  }
+
+  .student-info td {
+    padding: 2pt 6pt 2pt 0;
+    font-weight: bold;
+  }
+
+  h2 {
+    color: #000000;
+    font-size: 11.5pt;
+    border-bottom: 1.8pt solid #000000;
+    padding-bottom: 2pt;
+    margin-top: 4pt;
+    margin-bottom: 6pt;
+  }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  }
+
+  .frac {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    font-size: 0.9em;
+    margin: 0 2px;
+  }
+
+  .frac > span {
+    display: block;
+    padding: 0 3px;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 1px solid #000000;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 12pt 0;
+    font-size: 9.5pt;
+  }
+
+  table.data-table th {
+    background-color: #e6e6e6;
+    color: #000000;
+    padding: 5pt 4pt;
+    border: 1pt solid #000000;
+    text-align: center;
+  }
+
+  table.data-table td {
+    border: 1pt solid #000000;
+    padding: 6pt 4pt;
+    text-align: center;
+    height: 30pt;
+  }
+
+  table.conv-grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 12pt 0;
+  }
+
+  table.conv-grid td {
+    border: 1pt solid #000000;
+    width: 33.3%;
+    height: 82pt;
+    vertical-align: top;
+    padding: 6pt 8pt;
+    font-size: 10pt;
+  }
+
+  .write-box {
+    border: 1pt solid #000000;
+    height: 76pt;
+    margin: 4pt 0 10pt 0;
+    padding: 6pt;
+  }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 5pt;
+    border-top: 1pt solid #000000;
+    text-align: center;
+    font-size: 8.5pt;
+    color: #333333;
+  }
+
+  @media print {
+    body {
+      background-color: #ffffff;
+      padding: 0;
+    }
+    .print-toolbar {
+      display: none;
+    }
+    .page-sheet {
+      width: 100%;
+      min-height: 10.1in;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="print-toolbar">
+    <div class="mode-tabs" role="tablist">
+      <button type="button" id="tabStudentBtn" class="mode-tab active-student" onclick="setDocMode(false)">Student Practice</button>
+      <button type="button" id="tabKeyBtn" class="mode-tab" onclick="setDocMode(true)">Answer Key (Red Ink)</button>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 1 (FRONT): ARC LENGTH, ROTATIONAL MOTION & PARTITIONS-->
+  <!-- ========================================================= -->
+  <section class="page-sheet">
+    <div>
+      <div class="header-banner">
+        <h1>Operation Navigation (Lesson 4.2): Independent Practice</h1>
+        <p>Unit 4: Introduction to Trigonometry &bull; Radian Measure, Arc Length (<span class="math"><i>s</i> = <i>r&theta;</i></span>), Rotational Motion (<span class="math"><i>v</i> = <i>r&omega;</i></span>) &amp; Conversions</p>
+      </div>
+
+      <table class="student-info">
+        <tr>
+          <td style="width: 62%;">Name: <span class="key-ans">TEACHER ANSWER KEY</span></td>
+          <td style="width: 38%;">Date:</td>
+        </tr>
+      </table>
+
+      <h2>Part A: Arc Length &amp; Rotational Motion Applications</h2>
+
+      <p style="margin: 4pt 0 2pt 0; font-size: 9.8pt;"><strong>1.</strong> A submarine turns through a central angle of <span class="math">&theta; = 1.4 radians</span> while maintaining a constant standoff radius of <span class="math"><i>r</i> = 3,500 yards</span> from a harbor buoy. Calculate the arc distance <span class="math"><i>s</i></span> traveled by the submarine:</p>
+      <div class="write-box"><span class="key-ans math">s = r&theta; = (3,500 yd)(1.4 rad) = 4,900 yards</span></div>
+
+      <p style="margin: 6pt 0 2pt 0; font-size: 9.8pt;"><strong>2.</strong> Radar tracks a vessel sweeping along a circular arc of length <span class="math"><i>s</i> = 15 nm</span> at a range of <span class="math"><i>r</i> = 6 nm</span>. Find the central angle <span class="math">&theta;</span> in <strong>radians</strong> and convert it to <strong>degrees</strong> (round to the nearest tenth):</p>
+      <div class="write-box"><span class="key-ans math">&theta; = s/r = 15/6 = 5/2 = 2.5 radians; &nbsp;&nbsp;Degrees: 2.5 &middot; (180&deg;/&pi;) = 450&deg;/&pi; &approx; 143.2&deg;</span></div>
+
+      <p style="margin: 6pt 0 2pt 0; font-size: 9.8pt;"><strong>3.</strong> A turbine rotor of radius <span class="math"><i>r</i> = 0.8 meters</span> spins at an angular velocity of <span class="math">&omega; = 45 radians per second</span>. Calculate the linear speed <span class="math"><i>v</i> = <i>r&omega;</i></span> of the outer tip in meters per second:</p>
+      <div class="write-box"><span class="key-ans math">v = r&omega; = (0.8 m)(45 rad/s) = 36 m/s</span></div>
+
+      <h2 style="margin-top: 10pt;">Part B: Special Circle Partitions (Fraction Sense)</h2>
+      <p style="margin: 0 0 6pt 0; font-size: 9.5pt;">Complete the table below without a calculator using <span class="math">&pi; rad = 180&deg;</span> and <span class="math"><i>s</i> = <i>r&theta;</i></span>:</p>
+
+      <table class="data-table">
+        <tr>
+          <th style="width: 20%;">Degree Measure</th>
+          <th style="width: 22%;">Exact Radian Measure (<span class="math">&theta;</span>)</th>
+          <th style="width: 28%;">Arc Length on <span class="math"><i>r</i> = 1</span> Unit Circle</th>
+          <th style="width: 30%;">Exact Arc Length on <span class="math"><i>r</i> = 12 nm</span> Ring</th>
+        </tr>
+        <tr><td><strong>45&deg;</strong></td><td><span class="key-ans math">&pi;/4</span></td><td><span class="key-ans math">&pi;/4 units</span></td><td><span class="key-ans math">3&pi; nm</span></td></tr>
+        <tr><td><strong>120&deg;</strong></td><td><span class="key-ans math">2&pi;/3</span></td><td><span class="key-ans math">2&pi;/3 units</span></td><td><span class="key-ans math">8&pi; nm</span></td></tr>
+        <tr><td><strong>210&deg;</strong></td><td><span class="key-ans math">7&pi;/6</span></td><td><span class="key-ans math">7&pi;/6 units</span></td><td><span class="key-ans math">14&pi; nm</span></td></tr>
+        <tr><td><strong>315&deg;</strong></td><td><span class="key-ans math">7&pi;/4</span></td><td><span class="key-ans math">7&pi;/4 units</span></td><td><span class="key-ans math">21&pi; nm</span></td></tr>
+      </table>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Lesson 4.2 Independent Practice &bull; Page 1 of 2 (Front)
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PAGE 2 (BACK): CONVERSIONS + ERROR ANALYSIS & SAT         -->
+  <!-- ========================================================= -->
+  <section class="page-sheet">
+    <div>
+      <h2>Part C: Degree-to-Radian Conversions (Exact Simplest <span class="math">&pi;</span>-Fraction Form)</h2>
+      <p style="margin: 0 0 5pt 0; font-size: 9.5pt;"><strong>Directions:</strong> Show your multiplication by <span class="math"><span class="frac"><span>&pi; rad</span><span>180&deg;</span></span></span> and simplify common factors completely.</p>
+
+      <table class="conv-grid" style="margin-bottom: 8pt;">
+        <tr>
+          <td><strong>4. <span class="math">60&deg;</span></strong><div class="key-block math">60&deg; &middot; (&pi;/180&deg;) = &pi;/3 rad</div></td>
+          <td><strong>5. <span class="math">&minus;225&deg;</span></strong><div class="key-block math">&minus;225&deg; &middot; (&pi;/180&deg;) = &minus;5&pi;/4 rad</div></td>
+          <td><strong>6. <span class="math">420&deg;</span></strong><div class="key-block math">420&deg; &middot; (&pi;/180&deg;) = 7&pi;/3 rad</div></td>
+        </tr>
+        <tr>
+          <td><strong>7. <span class="math">&minus;300&deg;</span></strong><div class="key-block math">&minus;300&deg; &middot; (&pi;/180&deg;) = &minus;5&pi;/3 rad</div></td>
+          <td><strong>8. <span class="math">150&deg;</span></strong><div class="key-block math">150&deg; &middot; (&pi;/180&deg;) = 5&pi;/6 rad</div></td>
+          <td><strong>9. <span class="math">&minus;45&deg;</span></strong><div class="key-block math">&minus;45&deg; &middot; (&pi;/180&deg;) = &minus;&pi;/4 rad</div></td>
+        </tr>
+      </table>
+
+      <h2 style="margin-top: 8pt;">Part D: Radian-to-Degree Conversions</h2>
+      <p style="margin: 0 0 5pt 0; font-size: 9.5pt;"><strong>Directions:</strong> Show your multiplication by <span class="math"><span class="frac"><span>180&deg;</span><span>&pi; rad</span></span></span> and simplify common factors completely.</p>
+
+      <table class="conv-grid" style="margin-bottom: 8pt;">
+        <tr>
+          <td><strong>10. <span class="math"><span class="frac"><span>5&pi;</span><span>6</span></span> rad</span></strong><div class="key-block math">(5&pi;/6) &middot; (180&deg;/&pi;) = 150&deg;</div></td>
+          <td><strong>11. <span class="math">&minus;<span class="frac"><span>7&pi;</span><span>4</span></span> rad</span></strong><div class="key-block math">(&minus;7&pi;/4) &middot; (180&deg;/&pi;) = &minus;315&deg;</div></td>
+          <td><strong>12. <span class="math"><span class="frac"><span>8&pi;</span><span>3</span></span> rad</span></strong><div class="key-block math">(8&pi;/3) &middot; (180&deg;/&pi;) = 480&deg;</div></td>
+        </tr>
+      </table>
+
+      <h2 style="margin-top: 8pt;">Part E: Error Analysis &amp; SAT Geometry Practice</h2>
+
+      <p style="margin: 4pt 0 2pt 0; font-size: 9.5pt;"><strong>13. Error Analysis:</strong> To find the arc length intercepted by a <span class="math">60&deg;</span> central angle on a circle of radius <span class="math"><i>r</i> = 9 cm</span>, a student wrote <span class="math"><i>s</i> = 9 &middot; 60 = 540 cm</span>. Explain why this answer is unreasonable, identify the error, and find the exact arc length:</p>
+      <div class="write-box" style="height: 68pt;"><span class="key-ans">The full circumference is only C = 2&pi;(9) = 18&pi; &approx; 56.55 cm, so a 60&deg; arc cannot be 540 cm. Error: plugged degrees into s = r&theta; instead of converting 60&deg; = &pi;/3 rad. Correct: s = 9(&pi;/3) = 3&pi; cm.</span></div>
+
+      <p style="margin: 4pt 0 2pt 0; font-size: 9.5pt;"><strong>14. SAT Geometry Practice:</strong> In a circle with center <span class="math"><i>O</i></span>, central angle <span class="math">&ang;<i>AOB</i></span> has a measure of <span class="math"><span class="frac"><span>5&pi;</span><span>12</span></span> radians</span>. The length of minor arc <span class="math"><i>AB</i></span> is what fraction of the circumference of the entire circle? Show your reasoning:</p>
+      <div class="write-box" style="height: 62pt; margin-bottom: 0;"><span class="key-ans math">Fraction = (5&pi;/12) / (2&pi;) = (5&pi;/12) &middot; (1 / 2&pi;) = 5/24 of the circumference.</span></div>
+    </div>
+
+    <div class="footer">
+      Created by Robert Mayne &bull; December 2026 &bull; Lesson 4.2 Independent Practice &bull; Page 2 of 2 (Back)
+    </div>
+  </section>
+
+  <script>
+    function setDocMode(showKey) {
+      document.body.classList.toggle("show-key", showKey);
+      document.getElementById("tabStudentBtn").classList.toggle("active-student", !showKey);
+      document.getElementById("tabKeyBtn").classList.toggle("active-key", showKey);
+    }
+  </script>
+
+</body>
+</html>
